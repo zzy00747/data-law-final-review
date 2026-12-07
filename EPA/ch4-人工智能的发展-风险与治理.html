@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>第4章 人工智能的发展、风险与治理</title>
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\(', '\)']],
+    displayMath: [['$$', '$$'], ['\[', '\]']]
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"></script>
+<style>
+/* === ExamPass Shared Styles === */
+/* Paper-like warm background, clean typography, responsive */
+
+:root {
+  --paper: #fdf6e3;
+  --paper-dark: #f5ecd7;
+  --ink: #2c2c2c;
+  --ink-light: #555;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --divider: #d6c8a8;
+  --card-bg: #fef9ef;
+  --card-border: #e8dcc8;
+  --correct: #22c55e;
+  --correct-bg: #f0fdf4;
+  --wrong: #ef4444;
+  --wrong-bg: #fef2f2;
+  --tag-bg: #fef3c7;
+  --tag-text: #92400e;
+  --radius: 6px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: "Microsoft YaHei", "Noto Sans SC", "SimSun", sans-serif;
+  font-size: 12pt; line-height: 1.75; color: var(--ink);
+  max-width: 860px; margin: auto; padding: 24px 20px 60px;
+  background: var(--paper);
+}
+
+@media print {
+  body { font-size: 10.5pt; background: #fff; }
+  .no-print { display: none !important; }
+  h1, h2, h3 { page-break-after: avoid; }
+}
+
+/* ── Header ── */
+#exampass-header {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 6px 0; margin-bottom: 0;
+}
+.header-brand { font-size: 1.2em; font-weight: 700; color: #1a1a2e; letter-spacing: 0.3px; }
+.header-url  { font-size: 0.78em; color: #999; }
+.header-divider { border: none; border-top: 2px solid var(--divider); margin: 4px 0 20px 0; }
+
+/* ── Typography ── */
+h1 { font-size: 1.55em; text-align: center; border-bottom: 2px solid var(--divider); padding-bottom: 8px; margin-top: 0; }
+h2 { font-size: 1.25em; border-bottom: 1px solid var(--divider); padding-bottom: 4px; margin-top: 28px; }
+h3 { font-size: 1.08em; margin-top: 20px; color: var(--ink); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Tables ── */
+table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 0.95em; }
+td, th { border: 1px solid var(--card-border); padding: 5px 9px; text-align: left; }
+th { background: var(--paper-dark); font-weight: 700; }
+
+/* ── Knowledge point vs explanation ── */
+.kp { font-weight: 700; color: var(--ink); }           /* key point: bold dark */
+.exp { font-weight: 400; color: var(--ink-light); }    /* explanation: lighter */
+.exp em, .exp strong { color: var(--ink); }             /* emphasis inside explanation */
+
+/* ── Block elements ── */
+blockquote {
+  border-left: 3px solid #c0392b; background: #fef9ef;
+  padding: 6px 14px; margin: 10px 0; font-size: 0.95em;
+}
+/* Modern monospace stack — avoids the ugly Courier New fallback on Windows. */
+:root {
+  --mono: "Cascadia Code", "JetBrains Mono", "Fira Code", "Source Code Pro",
+          Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", monospace;
+}
+code {
+  font-family: var(--mono);
+  background: #eee8d8; color: #8a4b1e;
+  padding: 1px 5px; border-radius: 4px; font-size: 0.9em;
+}
+pre {
+  font-family: var(--mono);
+  background: #2d2a26; color: #ece6da;
+  padding: 14px 16px; border-radius: var(--radius);
+  overflow-x: auto; line-height: 1.6; font-size: 0.9em;
+  border: 1px solid #3d3934; tab-size: 2;
+}
+pre code {
+  background: none; color: inherit; padding: 0; font-size: 1em; border-radius: 0;
+}
+/* kp/exp spans inside <pre> must inherit the light code color, not their own dark color */
+pre .kp, pre .exp { color: inherit; }
+
+/* ── Long display formulas: scroll inside their column, never overflow ── */
+mjx-container[display="true"] {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* ── TOC ── */
+div.toc {
+  background: var(--card-bg); padding: 14px 18px;
+  border: 1px solid var(--card-border); border-radius: var(--radius); margin-bottom: 22px;
+}
+div.toc ul { padding-left: 18px; }
+div.toc li { margin: 3px 0; font-size: 0.95em; }
+
+/* ── Priority tags ── */
+.tag-must   { background: #fee2e2; color: #991b1b; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-key    { background: #fef3c7; color: #92400e; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-freq   { background: #dbeafe; color: #1e40af; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-info   { background: #f0fdf4; color: #166534; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+
+/* ── Checkpoint self-test ── */
+.checkpoint {
+  background: #eff6ff; border: 1px solid #bfdbfe; border-radius: var(--radius);
+  padding: 10px 16px; margin: 18px 0;
+  font-size: 0.95em;
+}
+.checkpoint::before {
+  content: '🧠 自测：';
+  font-weight: 700; color: #1e40af;
+}
+.checkpoint .cp-answer { margin-top: 10px; border-top: 1px dashed #bfdbfe; padding-top: 8px; }
+.checkpoint .cp-answer summary {
+  cursor: pointer; color: #1e40af; font-weight: 600; user-select: none;
+  list-style: none;
+}
+.checkpoint .cp-answer summary::before { content: '💡 '; }
+.checkpoint .cp-answer summary::-webkit-details-marker { display: none; }
+.checkpoint .cp-answer[open] summary { margin-bottom: 6px; }
+.checkpoint .cp-answer ol, .checkpoint .cp-answer p { font-weight: 400; color: var(--ink); }
+
+/* ── TL;DR summary ── */
+.tldr {
+  background: #fefce8; border-left: 3px solid #eab308;
+  padding: 8px 14px; margin: 10px 0;
+  font-weight: 600; font-size: 0.95em;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  body { max-width: 100%; padding: 12px 10px 40px; font-size: 11pt; }
+  h1 { font-size: 1.3em; }
+  h2 { font-size: 1.12em; }
+  table { font-size: 0.85em; }
+  td, th { padding: 4px 6px; }
+  pre { font-size: 0.85em; padding: 6px; }
+}
+@media (max-width: 400px) {
+  body { padding: 8px 6px 32px; font-size: 10.5pt; }
+}
+
+/* === Interactive Test Styles === */
+
+/* ── Score box ── */
+#score-box {
+  display: none; background: var(--paper-dark); color: var(--ink);
+  padding: 16px 20px; border-radius: var(--radius); margin: 14px 0;
+  text-align: center; border: 1px solid var(--card-border);
+}
+#score-box .score-num { font-size: 2.2em; font-weight: 700; }
+#score-box .score-label { font-size: 0.85em; color: var(--ink-light); }
+
+/* ── Question card ── */
+.q-card {
+  background: var(--card-bg); border: 1px solid var(--card-border);
+  border-radius: var(--radius); padding: 12px 14px; margin: 10px 0;
+  transition: all 0.15s;
+}
+.q-card.correct { border-left: 3px solid var(--correct); background: #f7fdf4; }
+.q-card.wrong   { border-left: 3px solid var(--wrong); background: #fef9f9; }
+
+.q-num  { font-weight: 700; font-size: 0.98em; margin-bottom: 4px; }
+.q-text { margin-bottom: 8px; font-size: 0.98em; }
+
+/* ── Options (compact) ── */
+.option {
+  display: block; padding: 4px 10px; margin: 3px 0;
+  border: 1px solid var(--card-border); border-radius: 4px;
+  cursor: pointer; transition: all 0.12s; font-size: 0.93em;
+  background: #fefcf5;
+}
+.option:hover            { background: #f0ede0; }
+.option input            { margin-right: 6px; }
+.option.selected         { border-color: var(--accent); background: #eff6ff; }
+.option.correct-answer   { border-color: var(--correct); background: var(--correct-bg); }
+.option.wrong-answer     { border-color: var(--wrong); background: var(--wrong-bg); }
+
+/* ── Textareas (compact) ── */
+.q-textarea {
+  width: 100%; min-height: 56px; border: 1px solid var(--card-border);
+  border-radius: 4px; padding: 6px 10px; font-family: inherit;
+  font-size: 0.93em; background: #fefcf5; resize: vertical;
+}
+.q-textarea:focus { outline: none; border-color: var(--accent); }
+.q-code {
+  font-family: "Consolas", "Monaco", "Courier New", monospace;
+  font-size: 0.88em; line-height: 1.5; background: #1e1e2e; color: #e0e0e0;
+  tab-size: 4; white-space: pre;
+}
+.q-code:focus { border-color: var(--accent); }
+
+/* ── Partial-credit badge ── */
+.badge-partial { background: #fef3c7; color: #92400e; }
+.q-card.partial { border-color: #f59e0b; }
+
+/* ── Result after grading ── */
+.result {
+  display: none; margin-top: 8px; padding: 8px 12px;
+  background: #fefcf5; border: 1px solid var(--card-border);
+  border-radius: 4px; font-size: 0.9em; line-height: 1.6;
+}
+.result .badge {
+  display: inline-block; padding: 1px 9px; border-radius: 3px;
+  font-weight: 700; font-size: 0.82em; margin-right: 6px;
+}
+.badge-ok  { background: var(--correct-bg); color: #166534; }
+.badge-no  { background: var(--wrong-bg); color: #991b1b; }
+.badge-ref { background: #dbeafe; color: #1e40af; }
+
+.result .explanation { margin-top: 4px; color: var(--ink); }
+.result .pitfall { color: #b45309; margin-top: 3px; font-size: 0.9em; }
+
+/* ── Grading button ── */
+.grading-bar { text-align: center; margin: 20px 0; }
+.grading-bar button {
+  font-size: 1em; padding: 8px 32px; background: var(--accent);
+  color: #fff; border: none; border-radius: var(--radius);
+  cursor: pointer; font-weight: 600; letter-spacing: 0.3px;
+}
+.grading-bar button:hover     { background: var(--accent-hover); }
+.grading-bar button:disabled  { background: #bbb; cursor: not-allowed; }
+
+/* ── Fill-in-blank inputs ── */
+.fill-input {
+  border: 1px solid var(--card-border); border-radius: 3px;
+  padding: 2px 8px; font-family: inherit; font-size: 0.95em;
+  background: #fefcf5; width: 140px; vertical-align: middle;
+  transition: border-color .12s;
+}
+.fill-input:focus { outline: none; border-color: var(--accent); }
+.fill-input.fill-ok { border-color: var(--correct); background: var(--correct-bg); }
+.fill-input.fill-no { border-color: var(--wrong); background: var(--wrong-bg); }
+/* stacked blanks (fill questions whose blank markers aren't in the text) */
+.fill-blank-row { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+.fill-blank-row .fill-input { flex: 1; min-width: 0; width: auto; }
+.fill-tag { font-weight: 600; font-size: 0.9em; color: var(--ink-light); white-space: nowrap; }
+
+/* ── Pasted image preview ── */
+.paste-img-wrap {
+  margin-top: 6px; position: relative; display: inline-block; max-width: 100%;
+}
+.paste-img-wrap img {
+  max-width: 100%; max-height: 240px; border-radius: 4px;
+  border: 1px solid var(--divider); display: block;
+}
+.paste-img-remove {
+  position: absolute; top: 3px; right: 3px; width: 20px; height: 20px;
+  background: rgba(0,0,0,0.55); color: #fff; border: none; border-radius: 50%;
+  cursor: pointer; font-size: 12px; line-height: 20px; text-align: center; padding: 0;
+}
+
+/* ── AI批改 save-for-grading button ── */
+.save-bar { text-align: center; margin: 10px 0 4px; }
+.save-bar button {
+  font-size: 0.95em; padding: 7px 22px; background: #7c5ccc;
+  color: #fff; border: none; border-radius: var(--radius);
+  cursor: pointer; font-weight: 600;
+}
+.save-bar button:hover { background: #6748b4; }
+
+/* ── Grade export modal ── */
+#epa-grade-modal {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.62);
+  z-index: 9998; align-items: center; justify-content: center;
+}
+#epa-grade-modal.open { display: flex; }
+.epa-grade-dialog {
+  background: #fff; border-radius: 10px; padding: 24px 28px; max-width: 560px;
+  width: 90vw; box-shadow: 0 8px 32px rgba(0,0,0,0.22);
+}
+.epa-grade-dialog h3 { margin: 0 0 10px; font-size: 1.1em; }
+.epa-grade-dialog p {
+  color: var(--ink-light); font-size: 0.93em; margin: 0 0 12px; line-height: 1.6;
+}
+.epa-grade-cmd {
+  background: #1e1e2e; color: #e0e0e0; border-radius: 6px; padding: 10px 14px;
+  font-family: "Consolas","Monaco","Courier New",monospace; font-size: 0.88em;
+  word-break: break-all; margin-bottom: 12px; user-select: all; white-space: pre-wrap;
+}
+.epa-grade-dialog-btns { display: flex; gap: 10px; justify-content: flex-end; }
+.epa-grade-dialog-btns button {
+  padding: 7px 18px; border-radius: 6px; border: none; cursor: pointer;
+  font-size: 0.93em; font-weight: 600;
+}
+.btn-copy { background: var(--accent); color: #fff; }
+.btn-copy:hover { background: var(--accent-hover); }
+.btn-close-modal { background: #e5e5e5; color: var(--ink); }
+.btn-close-modal:hover { background: #d5d5d5; }
+
+
+
+/* ── Combined page: top tab bar (清单 | 题目) ──
+   Sticky so 清单/测试 switching stays reachable after scrolling. This replaces
+   the old floating FAB, which was pinned bottom-right and permanently covered
+   (and click-blocked) the bottom-right slide card of the PPT 对照 rail. */
+#epa-tabs { position: sticky; top: 4px; z-index: 1000;
+  display: flex; gap: 0; justify-content: center; margin: 6px auto 22px;
+  max-width: 520px; border: 1px solid var(--divider); border-radius: 10px; overflow: hidden;
+  background: var(--paper); box-shadow: 0 2px 10px rgba(0,0,0,0.10); }
+#epa-tabs .tab-btn { flex: 1; padding: 10px 18px; cursor: pointer; border: none;
+  background: var(--paper-dark); color: var(--ink-light); font-size: 1.02em; font-weight: 600;
+  font-family: inherit; transition: background .15s, color .15s; }
+#epa-tabs .tab-btn + .tab-btn { border-left: 1px solid var(--divider); }
+#epa-tabs .tab-btn.active { background: var(--accent); color: #fff; }
+#epa-tabs .tab-btn:not(.active):hover { background: #efe7d3; color: var(--ink); }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+/* keep the test readable/centered even though the body is wide for the rail */
+#panel-test { max-width: 980px; margin: 0 auto; }
+/* When the tab bar is pinned at the top, drop the sticky slide rail below it so
+   the bar never covers the first slide card. `top` only affects the PINNED
+   position — initial layout still top-aligns the rail with the notes column. */
+.kn-rail { top: 60px; max-height: calc(100vh - 74px); }
+@media print { #epa-tabs { position: static; display: none; } .tab-panel { display: block !important; } }
+
+</style>
+</head>
+<body>
+
+<header id="exampass-header">
+  <div class="header-left"><span class="header-brand">ExamPass Assistant</span></div>
+  <div class="header-right"><span class="header-url">github.com/WUBING2023/ExamPass-Assistant</span></div>
+</header>
+<hr class="header-divider">
+
+<h1>第4章 人工智能的发展、风险与治理</h1><div id="epa-tabs" class="no-print"><button class="tab-btn active" data-tab="kn">📖 知识清单</button><button class="tab-btn" data-tab="test">📝 章节测试</button></div><div id="panel-kn" class="tab-panel active"><h1></h1>
+<div class="toc">
+<h2>目录</h2>
+<ul>
+<li><a href="#s28791830">一、人工智能的技术起源与标志性事件 了解</a></li>
+<li><a href="#s66628523">二、人工智能的风险类型 必考</a></li>
+  <li><a href="#s14467942">2.1 内生风险 必考</a></li>
+  <li><a href="#s80587519">2.2 外生风险 必考</a></li>
+<li><a href="#s63963097">三、治理路径：基于权利 vs 基于风险 必考</a></li>
+<li><a href="#s37782154">四、治理方式：敏捷、分层、嵌入式 必考</a></li>
+<li><a href="#s58491820">五、我国现行的人工智能规范体系 重点</a></li>
+<li><a href="#s36896710">六、核心论述题：中国是否需要制定人工智能法 必考</a></li>
+  <li><a href="#s31442826">6.1 支持立法的理由 重点</a></li>
+  <li><a href="#s30260896">6.2 反对立法的理由 重点</a></li>
+  <li><a href="#s46081149">6.3 体系构想：1+N+X 必考</a></li>
+  <li><a href="#s87705208">6.4 可补充的个人观点（示例） 高频</a></li>
+</ul>
+</div>
+<p class="backlink"><a href="00-目录.html">&larr; 返回目录</a></p>
+
+<h2 id="s28791830">一、人工智能的技术起源与标志性事件 <span class="tag-info">了解</span></h2>
+<div class="tldr">1936 年图灵提出图灵机模型，奠定可计算性理论基础；2017 年《Attention Is All You Need》提出 Transformer 架构，成为今天大模型的技术底座。</div>
+<p><span class="kp">图灵机：</span><span class="exp">图灵在 1936 年提出抽象计算模型，回答「什么是可计算的」，为计算机科学与人工智能奠定理论起点；1950 年《计算机器与智能》提出图灵测试，把「机器能否思考」转化为可操作的行为判准。</span></p>
+<p><span class="kp">2017 年 Transformer：</span><span class="exp">该论文提出完全基于注意力机制（self-attention）的架构，摆脱循环网络对序列的依赖，使大规模并行训练成为可能，直接催生 GPT 系列等大语言模型。技术拐点由此从「专用模型」转向「通用预训练＋微调」范式。</span></p>
+
+<h2 id="s66628523">二、人工智能的风险类型 <span class="tag-must">必考</span></h2>
+<div class="tldr">内生风险来自技术自身（黑箱、幻觉、不可解释、价值对齐困难）；外生风险来自技术的社会应用（算法歧视、数字劳工、深度伪造、数字泰勒主义）。</div>
+
+<h3 id="s14467942">2.1 内生风险 <span class="tag-must">必考</span></h3>
+<p><span class="kp">算法黑箱：</span><span class="exp">深度神经网络的决策过程难以还原为人类可理解的规则，形成「输入—输出可观察、中间推理不可解释」的黑箱结构，直接影响归责与救济。</span></p>
+<p><span class="kp">幻觉与不可靠输出：</span><span class="exp">生成式模型可能输出看似合理但事实错误的内容，在医疗、法律、金融等场景中放大损害。</span></p>
+<p><span class="kp">价值对齐困难：</span><span class="exp">模型的目标函数难以完整表达人类价值，出现「工具性目标偏离」——为完成指令而采取危害性手段。</span></p>
+<p><span class="kp">法律主体资格困境：</span><span class="exp">人工智能不具备权利能力与行为能力，不能成为法律责任主体，损害只能回溯到开发者、提供者、使用者。</span></p>
+
+<h3 id="s80587519">2.2 外生风险 <span class="tag-must">必考</span></h3>
+<p><span class="kp">算法歧视：</span><span class="exp">训练数据中的历史偏见被模型固化并放大，在招聘、信贷、司法量刑中形成系统性不公。</span></p>
+<p><span class="kp">数字劳工：</span><span class="exp">数据标注、内容审核等隐形劳动被算法调度与极致量化，劳动权益保障缺位。</span></p>
+<p><span class="kp">深度伪造：</span><span class="exp">换脸、拟声、生成虚假音视频，冲击人格权、证据制度与公共信息秩序。</span></p>
+<p><span class="kp">数字泰勒主义与数字威权：</span><span class="exp">以算法对劳动过程进行极致分解与监控，把泰勒制的科学管理推向极致；在治理层面则可能演化为以技术手段实施的全景监控。</span></p>
+<blockquote>易错：把「算法黑箱」写成外生风险，或把「算法歧视」写成内生风险。判断标准：风险源在技术内部结构的是内生，风险源在技术与社会互动中的是外生。</blockquote>
+<div class="checkpoint">招聘系统因训练数据中男性工程师比例过高，自动筛掉女性简历。这属于内生风险还是外生风险？<details class="cp-answer"><summary>参考答案</summary>属于外生风险中的算法歧视。风险并非源于模型结构本身的不可解释性，而是源于训练数据承载的社会偏见被技术固化并放大，属于技术应用产生的社会效果。</details></div>
+
+<h2 id="s63963097">三、治理路径：基于权利 vs 基于风险 <span class="tag-must">必考</span></h2>
+<table>
+<tr><th>维度</th><th>基于权利的路径</th><th>基于风险的路径</th></tr>
+<tr><td>逻辑起点</td><td>以个人权利保护为中心，强调知情、同意、拒绝、救济</td><td>以风险等级为中心，按风险高低配置义务</td></tr>
+<tr><td>典型立法</td><td>我国《个人信息保护法》《生成式人工智能服务管理暂行办法》的权利义务配置</td><td>欧盟《人工智能法》的四级风险分类（不可接受、高、有限、最小）</td></tr>
+<tr><td>优点</td><td>与既有权利体系衔接顺畅，保护个体有直接请求权</td><td>监管资源与风险匹配，避免对低风险技术过度规制</td></tr>
+<tr><td>缺点</td><td>难以应对群体性、结构性损害；权利行使成本高</td><td>风险分级标准主观，易滞后于技术演进</td></tr>
+</table>
+<p><span class="kp">当前趋势：</span><span class="exp">我国立法更倾向<strong>基于权利的路径</strong>，即在既有个人信息保护、人格权、消费者权益框架内嵌入人工智能治理要求，同时吸收风险分级的思路，形成「权利为基础、风险为补充」的混合模式。</span></p>
+
+<h2 id="s37782154">四、治理方式：敏捷、分层、嵌入式 <span class="tag-must">必考</span></h2>
+<p><span class="kp">敏捷治理：</span><span class="exp">以快速迭代的规则供给替代一次性立法，通过指南、标准、试点、沙盒等软法工具，实现「边发展边规范」，降低规则滞后成本。</span></p>
+<p><span class="kp">分层治理：</span><span class="exp">按主体分层——基础模型提供者、应用服务提供者、使用者各自承担不同义务；按环节分层——数据、算力、算法、应用分别规制；按风险分层——高风险场景课以更重义务。</span></p>
+<p><span class="kp">嵌入式治理：</span><span class="exp">把合规要求嵌入技术设计与开发流程，如伦理审查、算法备案、生成内容标识、安全评估，做到「合规即设计」（compliance by design）。</span></p>
+
+<h2 id="s58491820">五、我国现行的人工智能规范体系 <span class="tag-key">重点</span></h2>
+<div class="tldr">「1+N+X」：1 部基础性人工智能法（尚未出台）＋ N 部专门规章（算法推荐、深度合成、生成式AI、内容标识）＋ X 部地方性法规与标准。</div>
+<p><span class="kp">《互联网信息服务算法推荐管理规定》：</span><span class="exp">2022年3月1日施行，确立算法备案、用户标签管理、破除算法歧视与「大数据杀熟」、未成年人保护等义务，是算法治理的第一块基石。</span></p>
+<p><span class="kp">《互联网信息服务深度合成管理规定》：</span><span class="exp">2023年1月10日施行，针对深度合成服务建立标识、备案、训练数据与个人信息保护要求。</span></p>
+<p><span class="kp">《生成式人工智能服务管理暂行办法》：</span><span class="exp">2023年8月15日施行，确立发展与安全并重、包容审慎、分级分类监管的原则，规定训练数据合规、生成内容标识、投诉举报与安全评估等义务。</span></p>
+<p><span class="kp">《人工智能生成合成内容标识办法》：</span><span class="exp">2025年9月1日施行，建立显式标识与隐式（元数据）标识相结合的制度，是深度伪造治理的关键抓手。</span></p>
+<p><span class="kp">《网络安全法》2025年修正第20条：</span><span class="exp">国家支持人工智能基础理论研究和算法等关键技术研发，推进训练数据资源、算力等基础设施建设，完善人工智能伦理规范，加强风险监测评估和安全监管，促进人工智能应用和健康发展；同时支持运用人工智能等新技术提升网络安全保护水平。这是首次在法律层面确立人工智能发展框架并与相关法律衔接。</span></p>
+<p><span class="kp">《数据安全法》第28条：</span><span class="exp">开展数据处理活动以及研究开发数据新技术，应当有利于促进经济社会发展，增进人民福祉，符合社会公德和伦理。</span></p>
+<p><span class="kp">《个人信息保护法》第24条：</span><span class="exp">利用个人信息进行自动化决策，应当保证决策的透明度和结果公平、公正，不得对个人在交易价格等交易条件上实行不合理的差别待遇。</span></p>
+
+<h2 id="s36896710">六、核心论述题：中国是否需要制定人工智能法 <span class="tag-must">必考</span></h2>
+<div class="tldr">结构＝亮明观点 → 支持理由 → 反对理由 → 1+N+X 体系构想 → 结论与补充新观点。</div>
+
+<h3 id="s31442826">6.1 支持立法的理由 <span class="tag-key">重点</span></h3>
+<p><span class="kp">① 立法计划的调整是常态：</span><span class="exp">国务院年度立法计划本身随政策需求调整，某项立法从「预备审议」转为「提请审议」属于正常工作节奏，不宜据此断言立法停滞。</span></p>
+<p><span class="kp">② 体现立法灵活性与持续推进：</span><span class="exp">我国采取的是「先规章、后法律」的渐进路径，规章的密集出台正是为统一立法积累经验。</span></p>
+<p><span class="kp">③ 规范供给不足需要统一法：</span><span class="exp">现行规定分散在四部规章，效力层级低、适用边界不清、责任标准不一致，需要基础性法律统合。</span></p>
+<p><span class="kp">④ 涉外与安全治理需要法律依据：</span><span class="exp">人工智能治理涉及国家安全、出口管制、跨境流动，低位阶规章难以支撑。</span></p>
+
+<h3 id="s30260896">6.2 反对立法的理由 <span class="tag-key">重点</span></h3>
+<p><span class="kp">① 立法时机不成熟：</span><span class="exp">技术路线尚未收敛，通用人工智能的发展路径仍在快速变化，过早立法可能锁死错误方向。</span></p>
+<p><span class="kp">② 法律名称不妥当：</span><span class="exp">「人工智能法」的对象边界不清，人工智能本身是技术群而非单一行为，容易形成宣示性立法。</span></p>
+<p><span class="kp">③ 借鉴对象不当：</span><span class="exp">欧盟《人工智能法》以风险分级为核心、以严格产品责任为基础，其监管传统与产业格局与我国差异显著，简单移植易造成合规成本过高。</span></p>
+<p><span class="kp">④ 技术发展太快，法律稳定性不足：</span><span class="exp">法律的安定性与技术的流动性存在结构性张力，频繁修法损害可预期性。</span></p>
+<p><span class="kp">⑤ 替代方案可用：</span><span class="exp">规章先行、旧法先用（在个人信息保护、数据安全、网络安全框架内解释适用）、司法实践探索，三条腿并行足以应对短期需求。</span></p>
+
+<h3 id="s46081149">6.3 体系构想：1+N+X <span class="tag-must">必考</span></h3>
+<p><span class="exp"><strong>1</strong>＝一部基础性《人工智能法》，确立立法目的、基本原则、主体义务、监管体制与责任框架；<strong>N</strong>＝若干专门规章，覆盖算法推荐、深度合成、生成式服务、内容标识、算力与数据要素等具体领域；<strong>X</strong>＝地方性法规、部门规章、行业标准与技术标准，形成分层落地的规则体系。</span></p>
+<blockquote>易错：论述题不能只抄「支持／反对」清单。判卷要求「亮观点＋正反论证＋方案＋个人新观点」，且课堂明确提示不要照搬集训内容以避免雷同。至少要补充一条自己想到的理由或方案。</blockquote>
+
+<h3 id="s87705208">6.4 可补充的个人观点（示例） <span class="tag-freq">高频</span></h3>
+<p><span class="exp">① 采取「框架立法＋授权立法」的混合结构：基础性法律只规定原则与责任，具体规则授权国务院制定，兼顾安定性与敏捷性。</span></p>
+<p><span class="kp">② 确立「分级分类＋场景化」规制：</span><span class="exp">对医疗、司法、教育、招聘等高风险场景课以严格义务，对通用工具保持包容审慎。</span></p>
+<p><span class="kp">③ 建立「技术中立＋后果导向」的责任规则：</span><span class="exp">不因技术路线不同而区别对待，按损害后果与过错程度配置责任。</span></p>
+<p><span class="kp">④ 强化国际规则参与：</span><span class="exp">《数据安全法》第11条已明确参与数据安全相关国际规则和标准制定，人工智能治理应同步推进标准输出与国际互认。</span></p></div><div id="panel-test" class="tab-panel"><h2 style="text-align:center">章节测试</h2>
+<p style="text-align:center;color:var(--ink-light);font-size:0.95em">今年新增 ｜ 论述热点 ｜ 满分 100 分，建议 25 分钟</p>
+
+<div id="score-box"><div class="score-num" id="score-num">0</div><div class="score-label">总分</div></div>
+<div id="questions-container"></div>
+<div class="grading-bar no-print"><button onclick="gradeAll()" id="grade-btn">提交批改</button></div>
+<div class="save-bar no-print"><button onclick="saveForGrading()">🤖 AI一键批改</button></div>
+<div id="epa-grade-modal"><div class="epa-grade-dialog"><h3>📋 AI批改任务已生成</h3><p>答案已下载为 JSON 文件（通常在<strong>下载</strong>文件夹）。将以下命令发送给 Claude Code EPA skill，AI 会自动批改并生成报告：</p><div class="epa-grade-cmd" id="epa-grade-cmd-text">/exampass grade "&lt;路径&gt;"</div><p style="font-size:0.85em;color:#999;margin:0 0 14px">将 &lt;路径&gt; 替换为刚下载的 JSON 文件的完整路径。</p><div class="epa-grade-dialog-btns"><button class="btn-copy" id="epa-grade-copy-btn" onclick="__epaCopyGradeCmd()">复制命令</button><button class="btn-close-modal" onclick="__epaCloseGradeModal()">关闭</button></div></div></div></div>
+
+
+<script>
+var Q = [{"type": "choice", "points": 4, "question": "提出图灵机模型、为人工智能奠定理论基础的学者与年份是（）", "options": ["香农，1948年", "麦卡锡，1956年", "图灵，1936年", "冯·诺依曼，1945年"], "answer": 2, "explanation": "图灵于1936年提出图灵机抽象计算模型；1950年在《计算机器与智能》中提出图灵测试。麦卡锡1956年达特茅斯会议提出「人工智能」一词。", "pitfall": "图灵机（1936）与图灵测试（1950）是两个不同事件。"}, {"type": "choice", "points": 4, "question": "2017年提出 Transformer 架构、成为当前大模型技术底座的论文是（）", "options": ["Attention Is All You Need", "Generative Adversarial Networks", "ImageNet Classification with Deep Convolutional Neural Networks", "Language Models are Few-Shot Learners"], "answer": 0, "explanation": "该论文提出基于自注意力机制的 Transformer 架构，摆脱对循环结构的依赖，使大规模并行训练成为可能。", "pitfall": "GAN（2014）与 Transformer（2017）不是同一件事。"}, {"type": "choice", "points": 4, "question": "下列属于人工智能内生风险的是（）", "options": ["算法歧视", "算法黑箱", "数字劳工", "深度伪造"], "answer": 1, "explanation": "内生风险源于技术自身结构，包括算法黑箱、幻觉与不可靠输出、价值对齐困难、不可解释性；算法歧视、数字劳工、深度伪造、数字泰勒主义属于外生风险。", "pitfall": "风险源在技术内部是内生，在技术与社会互动中是外生。"}, {"type": "choice", "points": 4, "question": "以算法对劳动过程进行极致分解与监控，把科学管理推向极致，这一现象被称为（）", "options": ["数字鸿沟", "算法歧视", "数据垄断", "数字泰勒主义"], "answer": 3, "explanation": "数字泰勒主义指以算法实现对劳动过程的量化拆解与全程监控，使泰勒制在数字时代被推至极致；在治理层面延伸出数字威权的担忧。", "pitfall": "与「数字劳工」相关但不同：数字劳工指隐形劳动群体本身，数字泰勒主义指管理方式。"}, {"type": "choice", "points": 4, "question": "我国人工智能立法在治理路径上更倾向（）", "options": ["纯粹基于风险的路径", "纯粹的技术中立路径", "基于权利的路径", "完全依赖行业自律的路径"], "answer": 2, "explanation": "我国在既有个人信息保护、人格权、消费者权益框架内嵌入人工智能治理要求，整体更倾向基于权利的路径，同时吸收风险分级思路。", "pitfall": "欧盟《人工智能法》才是典型的风险路径。"}, {"type": "choice", "points": 4, "question": "把合规要求嵌入技术设计与开发流程，如伦理审查、算法备案、生成内容标识，这种治理方式称为（）", "options": ["敏捷治理", "嵌入式治理", "分层治理", "事后治理"], "answer": 1, "explanation": "嵌入式治理即「合规即设计」，把要求前置到设计开发环节；敏捷治理强调规则快速迭代；分层治理强调按主体、环节、风险分别配置义务。", "pitfall": "三种治理方式要能一一对应其内涵。"}, {"type": "choice", "points": 4, "question": "《生成式人工智能服务管理暂行办法》确立的监管原则是（）", "options": ["发展与安全并重、包容审慎、分级分类监管", "一律事前许可", "完全放任、事后追责", "全面禁止面向公众提供服务"], "answer": 0, "explanation": "该办法2023年8月15日施行，确立发展与安全并重、包容审慎、分级分类监管的原则，并规定训练数据合规、内容标识、投诉举报与安全评估等义务。", "pitfall": "「包容审慎」是关键词。"}, {"type": "choice", "points": 4, "question": "《网络安全法》2025年修正新增的人工智能条款位于（）", "options": ["第十条", "第十五条", "第二十条", "第四十条"], "answer": 2, "explanation": "第20条规定国家支持人工智能基础理论研究和算法等关键技术研发，推进训练数据资源、算力等基础设施建设，完善人工智能伦理规范，加强风险监测评估和安全监管；并支持运用人工智能等新技术提升网络安全保护水平。", "pitfall": "这是修正后新增的 AI 框架条款，属于选择题高频点。"}, {"type": "choice", "points": 4, "question": "论述「中国是否需要人工智能法」时，下列不属于反对立法理由的是（）", "options": ["立法时机不成熟，技术路线尚未收敛", "法律名称不妥当，人工智能是技术群而非单一行为", "欧盟风险分级经验可以直接移植到我国", "技术发展太快，法律稳定性不足"], "answer": 2, "explanation": "「欧盟经验可以直接移植」是支持者批评的对象——反对者恰恰认为借鉴对象不当，故该项不是反对理由，且表述本身错误。", "pitfall": "注意题干问的是「不属于」。"}, {"type": "choice", "points": 4, "question": "人工智能不能成为法律责任主体，根本原因在于（）", "options": ["人工智能的运行速度过快", "人工智能不具备权利能力与行为能力", "人工智能的开发者难以确定", "人工智能不受法律调整"], "answer": 1, "explanation": "法律主体资格以权利能力与行为能力为基础，人工智能不具备，故损害责任只能回溯至开发者、提供者与使用者。", "pitfall": "这是「法律主体资格困境」的标准表述。"}, {"type": "multi", "points": 5, "question": "下列属于人工智能外生风险的有（）", "options": ["算法歧视", "数字劳工", "深度伪造", "价值对齐困难"], "answer": [0, 1, 2], "explanation": "价值对齐困难源于目标函数难以完整表达人类价值，属于技术内部结构问题，是内生风险。", "pitfall": "价值对齐、算法黑箱、幻觉都是内生风险。"}, {"type": "multi", "points": 5, "question": "人工智能治理的主要方式包括（）", "options": ["敏捷治理", "分层治理", "嵌入式治理", "完全依靠市场自发调节"], "answer": [0, 1, 2], "explanation": "敏捷治理强调规则快速迭代，分层治理按主体环节风险配置义务，嵌入式治理把合规前置到设计开发环节。", "pitfall": "「完全依靠市场」与治理概念相悖。"}, {"type": "multi", "points": 5, "question": "我国现行人工智能相关专门规章包括（）", "options": ["《互联网信息服务算法推荐管理规定》", "《互联网信息服务深度合成管理规定》", "《生成式人工智能服务管理暂行办法》", "《人工智能生成合成内容标识办法》"], "answer": [0, 1, 2, 3], "explanation": "四者构成「N」的主体部分，分别对应算法推荐、深度合成、生成式服务与内容标识。", "pitfall": "四项全对，注意《标识办法》2025年9月1日施行。"}, {"type": "multi", "points": 5, "question": "关于「1+N+X」体系构想，下列表述正确的有（）", "options": ["「1」指一部基础性人工智能法", "「N」指若干专门规章，覆盖算法推荐、深度合成、生成式服务、内容标识等领域", "「X」指地方性法规、部门规章、行业标准与技术标准", "「1+N+X」意味着立即废止现行全部规章"], "answer": [0, 1, 2], "explanation": "1+N+X 是分层构建的体系构想，专门规章是「N」的组成部分，不会被废止。", "pitfall": "体系构想强调的是统合而非推倒重来。"}, {"type": "tf", "points": 2, "question": "算法黑箱属于人工智能的内生风险。", "answer": true, "explanation": "对。黑箱源于深度神经网络决策过程难以还原为人类可理解的规则，属技术内部结构问题。", "pitfall": "内生与外生的判断看风险源位置。"}, {"type": "tf", "points": 2, "question": "我国人工智能立法已经完全采纳欧盟《人工智能法》的风险分级模式。", "answer": false, "explanation": "错。我国更倾向基于权利的路径，在既有权利框架内嵌入治理要求，同时吸收风险分级思路，形成混合模式。", "pitfall": "「完全采纳」类绝对化表述通常错误。"}, {"type": "tf", "points": 2, "question": "《网络安全法》2025年修正首次在法律层面确立人工智能发展框架，并要求完善人工智能伦理规范、加强风险监测评估和安全监管。", "answer": true, "explanation": "对。修正后第20条即为该条款，考试涉及 AI 治理的法律依据应引用修正后文本。", "pitfall": "引用时须标明是2025年修正后的条款。"}, {"type": "tf", "points": 2, "question": "深度伪造只侵害个人的人格权，不涉及公共信息秩序与证据制度。", "answer": false, "explanation": "错。深度伪造同时冲击人格权、证据制度与公共信息秩序，故需通过内容标识等制度综合治理。", "pitfall": "「只涉及」类限定表述通常是错误的。"}, {"type": "tf", "points": 2, "question": "《个人信息保护法》要求利用个人信息进行自动化决策应保证决策的透明度和结果公平、公正，不得实行不合理的差别待遇。", "answer": true, "explanation": "对。第24条的自动化决策规则，是算法治理在个人信息保护法上的直接依据。", "pitfall": "「不合理差别待遇」即通常所说的算法杀熟。"}, {"type": "fill", "points": 2, "question": "1936年图灵提出的抽象计算模型被称为____机。", "answer": ["图灵"], "explanation": "图灵机为可计算性理论与计算机科学奠定基础。"}, {"type": "fill", "points": 2, "question": "2017年提出的____架构奠定了当代大语言模型的技术底座。", "answer": ["Transformer", "transformer", "注意力机制"], "explanation": "《Attention Is All You Need》提出完全基于自注意力机制的架构。"}, {"type": "fill", "points": 2, "question": "人工智能治理的两条主要路径是基于权利的路径和基于____的路径。", "answer": ["风险"], "explanation": "欧盟《人工智能法》是风险路径的典型，我国更倾向权利路径并吸收风险分级思路。"}, {"type": "fill", "points": 2, "question": "以算法对劳动过程进行极致分解与监控的管理方式被称为数字____主义。", "answer": ["泰勒"], "explanation": "数字泰勒主义是泰勒制在数字时代的延伸，与数字劳工问题相互关联。"}, {"type": "fill", "points": 2, "question": "我国人工智能规范体系的构想可以概括为「1+N+____」。", "answer": ["X"], "explanation": "1 为基础性人工智能法，N 为专门规章，X 为地方性法规、部门规章与标准。"}, {"type": "short", "points": 5, "question": "简述人工智能的内生风险与外生风险，并各举两例。", "answer": "参考答案：内生风险源于技术自身结构，包括算法黑箱（决策过程难以解释）、幻觉与不可靠输出、价值对齐困难、法律主体资格困境；外生风险源于技术与社会互动，包括算法歧视、数字劳工、深度伪造、数字泰勒主义与数字威权。判断标准是风险源的位置：在技术内部结构为内生，在技术应用的社会效果为外生。", "explanation": "定义＋两例＋判断标准是三个采分点。", "pitfall": "举例时把算法歧视归入内生风险是最常见错误。"}, {"type": "short", "points": 5, "question": "简述敏捷治理、分层治理、嵌入式治理三种人工智能治理方式的内涵。", "answer": "参考答案：敏捷治理指以快速迭代的规则供给替代一次性立法，通过指南、标准、试点、监管沙盒等软法工具实现边发展边规范，降低规则滞后成本；分层治理指按主体（基础模型提供者、应用服务提供者、使用者）、按环节（数据、算力、算法、应用）、按风险等级分别配置义务；嵌入式治理指把合规要求嵌入技术设计与开发流程，如伦理审查、算法备案、生成内容标识、安全评估，实现合规即设计。", "explanation": "三种治理方式需分别给出内涵与典型手段。", "pitfall": "只写名称不写内涵，得分极低。"}, {"type": "essay", "points": 10, "question": "论述中国是否需要制定人工智能法。要求：亮明观点，列出支持与反对理由，提出体系构想，并补充自己的新观点。", "answer": "参考答案要点：（1）亮明观点：宜采「框架立法＋授权立法」的渐进路径，先以基础性法律确立原则与责任，再以专门规章细化规则，反对立即制定大而全的人工智能法典。（2）支持立法的理由：国务院立法计划调整属常态，不宜据此断言停滞；我国采取先规章后法律的渐进路径，规章密集出台正为统一立法积累经验；现行规范分散于算法推荐、深度合成、生成式服务、内容标识四部规章，效力层级低、边界不清、责任标准不一，需要基础性法律统合；人工智能治理涉及国家安全、出口管制与跨境流动，低位阶规章难以支撑。（3）反对立法的理由：立法时机不成熟，技术路线尚未收敛；法律名称不妥当，人工智能是技术群而非单一行为，易成宣示性立法；借鉴对象不当，欧盟风险分级模式以其监管传统与产业格局为基础，简单移植会造成合规成本过高；技术发展快而法律求安定，存在结构性张力；替代方案可用，即规章先行、旧法先用、司法实践探索。（4）体系构想：1+N+X——一部基础性人工智能法确立目的、原则、主体义务、监管体制与责任框架；N 部专门规章覆盖算法推荐、深度合成、生成式服务、内容标识、算力与数据要素；X 部地方性法规、部门规章与标准实现分层落地。法律依据可援引《网络安全法》2025年修正第20条、《数据安全法》第28条、《个人信息保护法》第24条。（5）个人新观点：一是确立「技术中立＋后果导向」的责任规则，按损害后果与过错程度配置责任，不因技术路线不同而区别对待；二是实行场景化分级规制，对医疗、司法、教育、招聘等高风险场景课以严格义务，对通用工具保持包容审慎；三是同步推进国际规则与标准参与，落实《数据安全法》第11条的国际合作要求。", "explanation": "论述按「观点—支持—反对—体系构想—新观点」五段作答，务必体现自己的补充意见。", "pitfall": "照搬集训结论而不补充新观点，扣分明显。"}];
+var LABELS = {"page_title": "章节测试", "section": {"choice": "一、选择题", "multi": "二、多选题", "tf": "三、判断题", "fill": "四、填空题", "short": "五、简答题", "calc": "六、计算题", "code": "七、代码题", "essay": "八、问答题", "comprehensive": "九、综合题"}, "section_order": ["choice", "multi", "tf", "fill", "short", "calc", "code", "essay", "comprehensive"], "points_suffix": "分", "true_label": "正确", "false_label": "错误", "placeholder": "在此作答...", "code_placeholder": "在此编写代码...", "pitfall_prefix": "易错提醒：", "correct_label": "正确", "wrong_label": "错误", "partial_label": "部分正确", "answer_prefix": "正确答案：", "reference_label": "参考答案", "graded_label": "已批改", "grade_button": "提交批改", "score_label": "总分", "duration_prefix": "满分 100 分 | 建议 ", "duration_suffix": " 分钟 | 选择答案后点击提交批改"};
+var __epaImages = {}; // { qid: [dataUrl, ...] } — pasted images per answer field
+
+// ─── Answer normalization (robust to how the JSON was authored) ──────
+// tf / choice answers may arrive as int index, boolean, letter ("A"),
+// or label string ("正确"/"错误"/"对"/"错"). All are coerced to an
+// option index so grading never silently fails on a type mismatch.
+
+function tfAnswerIndex(ans) {
+  // option 0 = true_label (正确), option 1 = false_label (错误)
+  // boolean: true → 正确(0), false → 错误(1)
+  if (typeof ans === 'boolean') return ans ? 0 : 1;
+  // number: treat as boolean (0=false→错误(1), non-zero=true→正确(0))
+  if (typeof ans === 'number') return ans ? 0 : 1;
+  var s = ('' + ans).trim().toLowerCase();
+  var truthy = ['t', 'true', '正确', '对', '是', 'yes', 'y', '√', '✓'];
+  var falsy  = ['f', 'false', '错误', '错', '否', 'no', 'n', '×', 'x'];
+  if (truthy.indexOf(s) !== -1) return 0;
+  if (falsy.indexOf(s) !== -1) return 1;
+  return ans ? 0 : 1;
+}
+
+function choiceAnswerIndex(ans, options) {
+  if (typeof ans === 'number') return ans;
+  var s = ('' + ans).trim();
+  if (/^[A-Za-z]$/.test(s)) return s.toUpperCase().charCodeAt(0) - 65;
+  if (/^\d+$/.test(s)) return parseInt(s, 10);
+  if (options) {
+    for (var i = 0; i < options.length; i++) {
+      if (('' + options[i]).trim() === s) return i;
+    }
+  }
+  return parseInt(s, 10);
+}
+
+function multiAnswerSet(ans, options) {
+  var arr = Array.isArray(ans) ? ans : [ans];
+  var set = {};
+  for (var i = 0; i < arr.length; i++) {
+    set[choiceAnswerIndex(arr[i], options)] = true;
+  }
+  return set;
+}
+
+// Normalize free text for fill-in-the-blank comparison: trim, lowercase,
+// drop surrounding whitespace and common punctuation, unify full/half width.
+function normText(s) {
+  s = ('' + s).trim().toLowerCase();
+  s = s.replace(/[\s　]+/g, '');
+  s = s.replace(/[.,;:!?。，、；：！？“”"'（）()【】\[\]<>《》]/g, '');
+  // full-width ASCII -> half-width
+  s = s.replace(/[！-～]/g, function (c) {
+    return String.fromCharCode(c.charCodeAt(0) - 0xfee0);
+  });
+  return s;
+}
+
+// How many blanks does a fill question have? Count underscore / ＿ runs.
+function fillBlankCount(question) {
+  var m = ('' + question).match(/(_{2,}|＿+)/g);
+  return m ? m.length : 0;
+}
+
+// Coerce a fill `answer` into an array (one entry per blank) of accepted
+// answer lists. Handles: string, [synonyms], [[blank1 syns],[blank2 syns]].
+function fillBlankAnswers(ans, nBlanks) {
+  if (nBlanks < 1) nBlanks = 1;
+  if (!Array.isArray(ans)) return padBlanks([[ans]], nBlanks);
+  if (ans.length && Array.isArray(ans[0])) return padBlanks(ans, nBlanks);
+  // flat array of strings
+  if (nBlanks === 1) return [ans];                 // synonyms for one blank
+  if (ans.length === nBlanks) {                    // one answer per blank
+    return ans.map(function (a) { return [a]; });
+  }
+  return padBlanks([ans], nBlanks);                // ambiguous -> all on blank 1
+}
+
+function padBlanks(arr, n) {
+  var out = arr.slice(0, n);
+  while (out.length < n) out.push(['']);
+  return out;
+}
+
+// ─── Build ───────────────────────────────────────────────────────────
+
+function build() {
+  var container = document.getElementById('questions-container');
+  if (!container) { console.error('ExamPass: questions-container not found'); return; }
+
+  // Stable-sort questions by section order so headings group correctly
+  // regardless of input order.
+  var order = LABELS.section_order || [];
+  Q.forEach(function (q, i) { q._i = i; });
+  Q.sort(function (a, b) {
+    var oa = order.indexOf(a.type); if (oa === -1) oa = 99;
+    var ob = order.indexOf(b.type); if (ob === -1) ob = 99;
+    return oa - ob || a._i - b._i;
+  });
+
+  var h = '';
+  var sec = '';
+  var titles = LABELS.section;
+
+  for (var i = 0; i < Q.length; i++) {
+    var q = Q[i];
+    if (q.type !== sec) {
+      sec = q.type;
+      if (titles[q.type]) h += '<h3>' + titles[q.type] + '</h3>';
+    }
+
+    var qid = 'q' + i;
+    h += '<div class="q-card" id="card-' + qid + '">';
+    h += '<div class="q-num">' + (i + 1) + '. (' + q.points + ' ' + LABELS.points_suffix + ')</div>';
+
+    if (q.type === 'fill') {
+      h += '<div class="q-text">' + renderFill(q, qid) + '</div>';
+    } else {
+      h += '<div class="q-text">' + q.question + '</div>';
+    }
+
+    if (q.type === 'choice') {
+      var opts = q.options || [];
+      for (var j = 0; j < opts.length; j++) {
+        h += '<label class="option" id="opt-' + qid + '-' + j + '" onclick="sel(\'' + qid + '\',' + j + ')">';
+        h += '<input type="radio" name="' + qid + '" value="' + j + '">' + String.fromCharCode(65 + j) + '. ' + opts[j] + '</label>';
+      }
+    } else if (q.type === 'multi') {
+      var mopts = q.options || [];
+      for (var k = 0; k < mopts.length; k++) {
+        h += '<label class="option" id="opt-' + qid + '-' + k + '" onclick="toggle(\'' + qid + '\',' + k + ')">';
+        h += '<input type="checkbox" name="' + qid + '" value="' + k + '">' + String.fromCharCode(65 + k) + '. ' + mopts[k] + '</label>';
+      }
+    } else if (q.type === 'tf') {
+      h += '<label class="option" id="opt-' + qid + '-0" onclick="sel(\'' + qid + '\',0)">';
+      h += '<input type="radio" name="' + qid + '" value="0">' + LABELS.true_label + '</label>';
+      h += '<label class="option" id="opt-' + qid + '-1" onclick="sel(\'' + qid + '\',1)">';
+      h += '<input type="radio" name="' + qid + '" value="1">' + LABELS.false_label + '</label>';
+    } else if (q.type === 'fill') {
+      // inputs already rendered inline inside q-text
+    } else if (q.type === 'code') {
+      h += '<textarea class="q-textarea q-code" id="text-' + qid + '" placeholder="' + (LABELS.code_placeholder || LABELS.placeholder) + '" rows="8" spellcheck="false"></textarea>';
+    } else {
+      h += '<textarea class="q-textarea" id="text-' + qid + '" placeholder="' + LABELS.placeholder + '" rows="3"></textarea>';
+    }
+
+    h += '<div class="result" id="result-' + qid + '">';
+    h += '<span class="badge" id="badge-' + qid + '"></span><span id="correct-' + qid + '"></span>';
+    h += '<div class="explanation">' + (q.explanation || '') + '</div>';
+    if (q.pitfall) {
+      h += '<div class="pitfall">' + LABELS.pitfall_prefix + q.pitfall + '</div>';
+    }
+    h += '</div></div>';
+  }
+
+  container.innerHTML = h;
+  __epaPasteListeners(container);
+
+  if (window.MathJax && MathJax.typesetPromise) {
+    MathJax.typesetPromise([container]).catch(function (err) {
+      console.error('MathJax typeset error:', err);
+    });
+  }
+}
+
+// Render fill question text with inline <input> boxes replacing blanks.
+function renderFill(q, qid) {
+  var nBlanks = fillBlankCount(q.question);
+  var k = 0;
+  var html = ('' + q.question).replace(/(_{2,}|＿+)/g, function () {
+    var inp = '<input type="text" class="fill-input" id="fill-' + qid + '-' + k + '" autocomplete="off" spellcheck="false">';
+    k++;
+    return inp;
+  });
+  if (k === 0) {
+    // No markers in text -> append boxes based on answer shape, one per line
+    var n = fillBlankAnswers(q.answer, 1).length;
+    var ans = q.answer;
+    if (Array.isArray(ans)) n = Array.isArray(ans[0]) ? ans.length : (ans.length || 1);
+    if (n < 1) n = 1;
+    html += '<div>';
+    for (var b = 0; b < n; b++) {
+      html += '<div class="fill-blank-row">';
+      if (n > 1) html += '<span class="fill-tag">' + (b + 1) + '.</span>';
+      html += '<input type="text" class="fill-input" id="fill-' + qid + '-' + b + '" autocomplete="off" spellcheck="false">';
+      html += '</div>';
+    }
+    html += '</div>';
+  }
+  return html;
+}
+
+document.addEventListener('DOMContentLoaded', build);
+if (document.readyState === 'interactive' || document.readyState === 'complete') {
+  build();
+}
+
+// ─── Selection handlers ──────────────────────────────────────────────
+
+function sel(qid, idx) {
+  var prefix = 'opt-' + qid + '-';
+  var all = document.querySelectorAll('[id^="' + prefix + '"]');
+  for (var i = 0; i < all.length; i++) all[i].classList.remove('selected');
+  var target = document.getElementById('opt-' + qid + '-' + idx);
+  if (target) target.classList.add('selected');
+  var radio = document.querySelector('input[name="' + qid + '"][value="' + idx + '"]');
+  if (radio) radio.checked = true;
+}
+
+function toggle(qid, idx) {
+  var box = document.querySelector('input[name="' + qid + '"][value="' + idx + '"]');
+  var label = document.getElementById('opt-' + qid + '-' + idx);
+  if (!box) return;
+  box.checked = !box.checked;
+  if (label) label.classList.toggle('selected', box.checked);
+}
+
+// ─── Grading ─────────────────────────────────────────────────────────
+
+function gradeAll() {
+  var score = 0;
+  for (var i = 0; i < Q.length; i++) {
+    var q = Q[i];
+    var qid = 'q' + i;
+    var card = document.getElementById('card-' + qid);
+    var result = document.getElementById('result-' + qid);
+    var badge = document.getElementById('badge-' + qid);
+    var correctEl = document.getElementById('correct-' + qid);
+    if (!card || !result) continue;
+
+    result.style.display = 'block';
+
+    if (q.type === 'choice' || q.type === 'tf') {
+      score += gradeSingle(q, qid, card, badge, correctEl);
+    } else if (q.type === 'multi') {
+      score += gradeMulti(q, qid, card, badge, correctEl);
+    } else if (q.type === 'fill') {
+      score += gradeFill(q, qid, card, badge, correctEl);
+    } else {
+      card.classList.add('correct');
+      badge.className = 'badge badge-ref';
+      badge.textContent = LABELS.reference_label;
+    }
+  }
+
+  var sb = document.getElementById('score-box');
+  if (sb) {
+    sb.style.display = 'block';
+    document.getElementById('score-num').textContent = roundScore(score);
+    sb.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  var opts = document.querySelectorAll('.option');
+  for (var a = 0; a < opts.length; a++) opts[a].style.pointerEvents = 'none';
+  var tas = document.querySelectorAll('.q-textarea');
+  for (var b = 0; b < tas.length; b++) tas[b].disabled = true;
+  var fis = document.querySelectorAll('.fill-input');
+  for (var c = 0; c < fis.length; c++) fis[c].disabled = true;
+
+  var btn = document.getElementById('grade-btn');
+  if (btn) { btn.disabled = true; btn.textContent = LABELS.graded_label; }
+
+  if (window.MathJax && MathJax.typesetPromise) {
+    MathJax.typesetPromise().catch(function (err) {
+      console.error('MathJax typeset error:', err);
+    });
+  }
+}
+
+function roundScore(s) {
+  return Math.round(s * 10) / 10;
+}
+
+function gradeSingle(q, qid, card, badge, correctEl) {
+  var ansIdx = q.type === 'tf' ? tfAnswerIndex(q.answer) : choiceAnswerIndex(q.answer, q.options);
+  var radio = document.querySelector('input[name="' + qid + '"]:checked');
+  if (radio && parseInt(radio.value, 10) === ansIdx) {
+    card.classList.add('correct');
+    badge.className = 'badge badge-ok';
+    badge.textContent = LABELS.correct_label;
+    correctEl.innerHTML = '';
+    var ok = document.getElementById('opt-' + qid + '-' + ansIdx);
+    if (ok) ok.classList.add('correct-answer');
+    return q.points;
+  }
+  card.classList.add('wrong');
+  badge.className = 'badge badge-no';
+  badge.textContent = LABELS.wrong_label;
+  var ansText = q.type === 'choice'
+    ? String.fromCharCode(65 + ansIdx) + '. ' + (q.options ? q.options[ansIdx] : '')
+    : (ansIdx === 0 ? LABELS.true_label : LABELS.false_label);
+  correctEl.innerHTML = LABELS.answer_prefix + ansText;
+  if (radio) {
+    var wrongOpt = document.getElementById('opt-' + qid + '-' + radio.value);
+    if (wrongOpt) wrongOpt.classList.add('wrong-answer');
+  }
+  var corr = document.getElementById('opt-' + qid + '-' + ansIdx);
+  if (corr) corr.classList.add('correct-answer');
+  return 0;
+}
+
+function gradeMulti(q, qid, card, badge, correctEl) {
+  var want = multiAnswerSet(q.answer, q.options);
+  var wantKeys = Object.keys(want).map(Number);
+  var checked = document.querySelectorAll('input[name="' + qid + '"]:checked');
+  var picked = [];
+  for (var i = 0; i < checked.length; i++) picked.push(parseInt(checked[i].value, 10));
+
+  var anyWrong = false, hitCorrect = 0;
+  for (var p = 0; p < picked.length; p++) {
+    if (want[picked[p]]) hitCorrect++;
+    else anyWrong = true;
+  }
+
+  // reveal correct / wrong option markers
+  var mopts = q.options || [];
+  for (var j = 0; j < mopts.length; j++) {
+    var el = document.getElementById('opt-' + qid + '-' + j);
+    if (!el) continue;
+    if (want[j]) el.classList.add('correct-answer');
+    else if (picked.indexOf(j) !== -1) el.classList.add('wrong-answer');
+  }
+
+  var earned;
+  if (!anyWrong && hitCorrect === wantKeys.length && picked.length === wantKeys.length) {
+    earned = q.points;
+    card.classList.add('correct');
+    badge.className = 'badge badge-ok';
+    badge.textContent = LABELS.correct_label;
+    correctEl.innerHTML = '';
+  } else if (!anyWrong && hitCorrect > 0) {
+    // 少选不错选 -> partial credit
+    earned = roundScore(q.points * hitCorrect / wantKeys.length);
+    card.classList.add('partial');
+    badge.className = 'badge badge-partial';
+    badge.textContent = LABELS.partial_label;
+    correctEl.innerHTML = LABELS.answer_prefix + multiAnswerText(wantKeys, mopts);
+  } else {
+    earned = 0;
+    card.classList.add('wrong');
+    badge.className = 'badge badge-no';
+    badge.textContent = LABELS.wrong_label;
+    correctEl.innerHTML = LABELS.answer_prefix + multiAnswerText(wantKeys, mopts);
+  }
+  return earned;
+}
+
+function multiAnswerText(keys, options) {
+  return keys.sort(function (a, b) { return a - b; }).map(function (k) {
+    return String.fromCharCode(65 + k) + '. ' + (options ? options[k] : '');
+  }).join('  ');
+}
+
+// ─── Image paste support ─────────────────────────────────────────────
+
+function __epaPasteListeners(container) {
+  var tas = container.querySelectorAll('.q-textarea');
+  for (var i = 0; i < tas.length; i++) {
+    (function(ta) {
+      var qid = ta.id.replace('text-', '');
+      ta.addEventListener('paste', function(e) {
+        var items = e.clipboardData && e.clipboardData.items;
+        if (!items) return;
+        for (var j = 0; j < items.length; j++) {
+          if (items[j].type.indexOf('image') !== -1) {
+            e.preventDefault();
+            var file = items[j].getAsFile();
+            var reader = new FileReader();
+            reader.onload = (function(id, anchor) {
+              return function(ev) {
+                var dataUrl = ev.target.result;
+                if (!__epaImages[id]) __epaImages[id] = [];
+                __epaImages[id].push(dataUrl);
+
+                var wrap = document.createElement('div');
+                wrap.className = 'paste-img-wrap';
+                var img = document.createElement('img');
+                img.src = dataUrl;
+                var rm = document.createElement('button');
+                rm.className = 'paste-img-remove';
+                rm.title = '移除图片';
+                rm.textContent = '×';
+                rm.onclick = (function(url, w) {
+                  return function() {
+                    var idx = __epaImages[id].indexOf(url);
+                    if (idx !== -1) __epaImages[id].splice(idx, 1);
+                    w.parentNode.removeChild(w);
+                  };
+                })(dataUrl, wrap);
+                wrap.appendChild(img);
+                wrap.appendChild(rm);
+                anchor.parentNode.insertBefore(wrap, anchor.nextSibling);
+              };
+            })(qid, ta);
+            reader.readAsDataURL(file);
+          }
+        }
+      });
+    })(tas[i]);
+  }
+}
+
+// ─── Collect all user answers for export ─────────────────────────────
+
+function collectAnswers() {
+  var out = [];
+  for (var i = 0; i < Q.length; i++) {
+    var q = Q[i];
+    var qid = 'q' + i;
+    var userAnswer = null;
+
+    if (q.type === 'choice' || q.type === 'tf') {
+      var radio = document.querySelector('input[name="' + qid + '"]:checked');
+      userAnswer = radio ? parseInt(radio.value, 10) : null;
+    } else if (q.type === 'multi') {
+      var checked = document.querySelectorAll('input[name="' + qid + '"]:checked');
+      userAnswer = [];
+      for (var c = 0; c < checked.length; c++) {
+        userAnswer.push(parseInt(checked[c].value, 10));
+      }
+    } else if (q.type === 'fill') {
+      var nBlanks = fillBlankCount(q.question);
+      var blanks = fillBlankAnswers(q.answer, nBlanks);
+      userAnswer = [];
+      for (var b = 0; b < blanks.length; b++) {
+        var inp = document.getElementById('fill-' + qid + '-' + b);
+        userAnswer.push(inp ? inp.value : '');
+      }
+    } else {
+      var ta = document.getElementById('text-' + qid);
+      userAnswer = ta ? ta.value : '';
+    }
+
+    out.push({
+      index: i,
+      type: q.type,
+      question: q.question,
+      options: q.options || null,
+      correct_answer: q.answer,
+      user_answer: userAnswer,
+      points: q.points,
+      explanation: q.explanation || '',
+      kc_id: q.kc_id || '',
+      images: (__epaImages[qid] || []).slice()
+    });
+  }
+  return out;
+}
+
+// ─── Save answers for AI grading ─────────────────────────────────────
+
+function saveForGrading() {
+  var answers = collectAnswers();
+  var chapterTitle = (document.title || '章节').replace(/\s+/g, '_');
+  var nowStr = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+  var filename = chapterTitle + '_answers_' + nowStr + '.json';
+
+  var data = JSON.stringify({
+    chapter: document.title || '',
+    saved_at: new Date().toISOString(),
+    questions: answers
+  }, null, 2);
+
+  var blob = new Blob([data], { type: 'application/json' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+
+  var cmdEl = document.getElementById('epa-grade-cmd-text');
+  if (cmdEl) cmdEl.textContent = '/exampass grade "<下载目录>/' + filename + '"';
+  var modal = document.getElementById('epa-grade-modal');
+  if (modal) modal.classList.add('open');
+}
+
+function __epaCloseGradeModal() {
+  var modal = document.getElementById('epa-grade-modal');
+  if (modal) modal.classList.remove('open');
+}
+
+function __epaCopyGradeCmd() {
+  var cmdEl = document.getElementById('epa-grade-cmd-text');
+  if (!cmdEl) return;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(cmdEl.textContent);
+  } else {
+    var range = document.createRange();
+    range.selectNodeContents(cmdEl);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    document.execCommand('copy');
+    sel.removeAllRanges();
+  }
+  var btn = document.getElementById('epa-grade-copy-btn');
+  if (btn) { btn.textContent = '已复制'; setTimeout(function(){ btn.textContent = '复制命令'; }, 2000); }
+}
+
+function gradeFill(q, qid, card, badge, correctEl) {
+  var nBlanks = fillBlankCount(q.question);
+  var blanks = fillBlankAnswers(q.answer, nBlanks);
+  var n = blanks.length;
+  var hit = 0;
+  var displays = [];
+
+  for (var b = 0; b < n; b++) {
+    var inp = document.getElementById('fill-' + qid + '-' + b);
+    var accepted = blanks[b] || [''];
+    var user = inp ? normText(inp.value) : '';
+    var ok = false;
+    for (var a = 0; a < accepted.length; a++) {
+      if (accepted[a] !== '' && normText(accepted[a]) === user && user !== '') { ok = true; break; }
+    }
+    if (inp) inp.classList.add(ok ? 'fill-ok' : 'fill-no');
+    if (ok) hit++;
+    displays.push((n > 1 ? (b + 1) + '. ' : '') + accepted.filter(function (x) { return x !== ''; }).join(' / '));
+  }
+
+  var earned = roundScore(q.points * hit / n);
+  correctEl.innerHTML = LABELS.answer_prefix + displays.join('   ');
+
+  if (hit === n) {
+    card.classList.add('correct');
+    badge.className = 'badge badge-ok';
+    badge.textContent = LABELS.correct_label;
+  } else if (hit > 0) {
+    card.classList.add('partial');
+    badge.className = 'badge badge-partial';
+    badge.textContent = LABELS.partial_label;
+  } else {
+    card.classList.add('wrong');
+    badge.className = 'badge badge-no';
+    badge.textContent = LABELS.wrong_label;
+  }
+  return earned;
+}
+
+</script>
+<script>
+function __epaSwitch(tab) {
+  document.querySelectorAll('#epa-tabs .tab-btn').forEach(function(b){
+    b.classList.toggle('active', b.getAttribute('data-tab') === tab); });
+  document.querySelectorAll('.tab-panel').forEach(function(p){
+    p.classList.toggle('active', p.id === 'panel-' + tab); });
+  // The test panel is display:none on load, so build()'s MathJax typeset ran
+  // on hidden content. Re-run build() the first time the panel is visible so
+  // it renders + typesets at the real size. Guarded so answers aren't wiped.
+  if(tab === 'test' && !window.__epaTestBuilt){
+    window.__epaTestBuilt = true;
+    if(typeof build === 'function'){ try { build(); } catch(err){} }
+  } else if(tab === 'test' && window.MathJax && MathJax.typesetPromise){
+    var panel = document.getElementById('panel-test');
+    if(panel) MathJax.typesetPromise([panel]).catch(function(){});
+  }
+  if(window.__epaFitFormulas) setTimeout(window.__epaFitFormulas, 50);
+  window.scrollTo(0, 0);
+}
+document.addEventListener('click', function(e){
+  var btn = e.target.closest('#epa-tabs .tab-btn'); if(!btn) return;
+  __epaSwitch(btn.getAttribute('data-tab'));
+});
+</script>
+</body>
+</html>

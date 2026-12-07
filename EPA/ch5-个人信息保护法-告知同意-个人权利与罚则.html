@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>第5章 个人信息保护法：告知同意、个人权利与罚则</title>
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\(', '\)']],
+    displayMath: [['$$', '$$'], ['\[', '\]']]
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"></script>
+<style>
+/* === ExamPass Shared Styles === */
+/* Paper-like warm background, clean typography, responsive */
+
+:root {
+  --paper: #fdf6e3;
+  --paper-dark: #f5ecd7;
+  --ink: #2c2c2c;
+  --ink-light: #555;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --divider: #d6c8a8;
+  --card-bg: #fef9ef;
+  --card-border: #e8dcc8;
+  --correct: #22c55e;
+  --correct-bg: #f0fdf4;
+  --wrong: #ef4444;
+  --wrong-bg: #fef2f2;
+  --tag-bg: #fef3c7;
+  --tag-text: #92400e;
+  --radius: 6px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: "Microsoft YaHei", "Noto Sans SC", "SimSun", sans-serif;
+  font-size: 12pt; line-height: 1.75; color: var(--ink);
+  max-width: 860px; margin: auto; padding: 24px 20px 60px;
+  background: var(--paper);
+}
+
+@media print {
+  body { font-size: 10.5pt; background: #fff; }
+  .no-print { display: none !important; }
+  h1, h2, h3 { page-break-after: avoid; }
+}
+
+/* ── Header ── */
+#exampass-header {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 6px 0; margin-bottom: 0;
+}
+.header-brand { font-size: 1.2em; font-weight: 700; color: #1a1a2e; letter-spacing: 0.3px; }
+.header-url  { font-size: 0.78em; color: #999; }
+.header-divider { border: none; border-top: 2px solid var(--divider); margin: 4px 0 20px 0; }
+
+/* ── Typography ── */
+h1 { font-size: 1.55em; text-align: center; border-bottom: 2px solid var(--divider); padding-bottom: 8px; margin-top: 0; }
+h2 { font-size: 1.25em; border-bottom: 1px solid var(--divider); padding-bottom: 4px; margin-top: 28px; }
+h3 { font-size: 1.08em; margin-top: 20px; color: var(--ink); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Tables ── */
+table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 0.95em; }
+td, th { border: 1px solid var(--card-border); padding: 5px 9px; text-align: left; }
+th { background: var(--paper-dark); font-weight: 700; }
+
+/* ── Knowledge point vs explanation ── */
+.kp { font-weight: 700; color: var(--ink); }           /* key point: bold dark */
+.exp { font-weight: 400; color: var(--ink-light); }    /* explanation: lighter */
+.exp em, .exp strong { color: var(--ink); }             /* emphasis inside explanation */
+
+/* ── Block elements ── */
+blockquote {
+  border-left: 3px solid #c0392b; background: #fef9ef;
+  padding: 6px 14px; margin: 10px 0; font-size: 0.95em;
+}
+/* Modern monospace stack — avoids the ugly Courier New fallback on Windows. */
+:root {
+  --mono: "Cascadia Code", "JetBrains Mono", "Fira Code", "Source Code Pro",
+          Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", monospace;
+}
+code {
+  font-family: var(--mono);
+  background: #eee8d8; color: #8a4b1e;
+  padding: 1px 5px; border-radius: 4px; font-size: 0.9em;
+}
+pre {
+  font-family: var(--mono);
+  background: #2d2a26; color: #ece6da;
+  padding: 14px 16px; border-radius: var(--radius);
+  overflow-x: auto; line-height: 1.6; font-size: 0.9em;
+  border: 1px solid #3d3934; tab-size: 2;
+}
+pre code {
+  background: none; color: inherit; padding: 0; font-size: 1em; border-radius: 0;
+}
+/* kp/exp spans inside <pre> must inherit the light code color, not their own dark color */
+pre .kp, pre .exp { color: inherit; }
+
+/* ── Long display formulas: scroll inside their column, never overflow ── */
+mjx-container[display="true"] {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* ── TOC ── */
+div.toc {
+  background: var(--card-bg); padding: 14px 18px;
+  border: 1px solid var(--card-border); border-radius: var(--radius); margin-bottom: 22px;
+}
+div.toc ul { padding-left: 18px; }
+div.toc li { margin: 3px 0; font-size: 0.95em; }
+
+/* ── Priority tags ── */
+.tag-must   { background: #fee2e2; color: #991b1b; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-key    { background: #fef3c7; color: #92400e; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-freq   { background: #dbeafe; color: #1e40af; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-info   { background: #f0fdf4; color: #166534; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+
+/* ── Checkpoint self-test ── */
+.checkpoint {
+  background: #eff6ff; border: 1px solid #bfdbfe; border-radius: var(--radius);
+  padding: 10px 16px; margin: 18px 0;
+  font-size: 0.95em;
+}
+.checkpoint::before {
+  content: '🧠 自测：';
+  font-weight: 700; color: #1e40af;
+}
+.checkpoint .cp-answer { margin-top: 10px; border-top: 1px dashed #bfdbfe; padding-top: 8px; }
+.checkpoint .cp-answer summary {
+  cursor: pointer; color: #1e40af; font-weight: 600; user-select: none;
+  list-style: none;
+}
+.checkpoint .cp-answer summary::before { content: '💡 '; }
+.checkpoint .cp-answer summary::-webkit-details-marker { display: none; }
+.checkpoint .cp-answer[open] summary { margin-bottom: 6px; }
+.checkpoint .cp-answer ol, .checkpoint .cp-answer p { font-weight: 400; color: var(--ink); }
+
+/* ── TL;DR summary ── */
+.tldr {
+  background: #fefce8; border-left: 3px solid #eab308;
+  padding: 8px 14px; margin: 10px 0;
+  font-weight: 600; font-size: 0.95em;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  body { max-width: 100%; padding: 12px 10px 40px; font-size: 11pt; }
+  h1 { font-size: 1.3em; }
+  h2 { font-size: 1.12em; }
+  table { font-size: 0.85em; }
+  td, th { padding: 4px 6px; }
+  pre { font-size: 0.85em; padding: 6px; }
+}
+@media (max-width: 400px) {
+  body { padding: 8px 6px 32px; font-size: 10.5pt; }
+}
+
+/* === Interactive Test Styles === */
+
+/* ── Score box ── */
+#score-box {
+  display: none; background: var(--paper-dark); color: var(--ink);
+  padding: 16px 20px; border-radius: var(--radius); margin: 14px 0;
+  text-align: center; border: 1px solid var(--card-border);
+}
+#score-box .score-num { font-size: 2.2em; font-weight: 700; }
+#score-box .score-label { font-size: 0.85em; color: var(--ink-light); }
+
+/* ── Question card ── */
+.q-card {
+  background: var(--card-bg); border: 1px solid var(--card-border);
+  border-radius: var(--radius); padding: 12px 14px; margin: 10px 0;
+  transition: all 0.15s;
+}
+.q-card.correct { border-left: 3px solid var(--correct); background: #f7fdf4; }
+.q-card.wrong   { border-left: 3px solid var(--wrong); background: #fef9f9; }
+
+.q-num  { font-weight: 700; font-size: 0.98em; margin-bottom: 4px; }
+.q-text { margin-bottom: 8px; font-size: 0.98em; }
+
+/* ── Options (compact) ── */
+.option {
+  display: block; padding: 4px 10px; margin: 3px 0;
+  border: 1px solid var(--card-border); border-radius: 4px;
+  cursor: pointer; transition: all 0.12s; font-size: 0.93em;
+  background: #fefcf5;
+}
+.option:hover            { background: #f0ede0; }
+.option input            { margin-right: 6px; }
+.option.selected         { border-color: var(--accent); background: #eff6ff; }
+.option.correct-answer   { border-color: var(--correct); background: var(--correct-bg); }
+.option.wrong-answer     { border-color: var(--wrong); background: var(--wrong-bg); }
+
+/* ── Textareas (compact) ── */
+.q-textarea {
+  width: 100%; min-height: 56px; border: 1px solid var(--card-border);
+  border-radius: 4px; padding: 6px 10px; font-family: inherit;
+  font-size: 0.93em; background: #fefcf5; resize: vertical;
+}
+.q-textarea:focus { outline: none; border-color: var(--accent); }
+.q-code {
+  font-family: "Consolas", "Monaco", "Courier New", monospace;
+  font-size: 0.88em; line-height: 1.5; background: #1e1e2e; color: #e0e0e0;
+  tab-size: 4; white-space: pre;
+}
+.q-code:focus { border-color: var(--accent); }
+
+/* ── Partial-credit badge ── */
+.badge-partial { background: #fef3c7; color: #92400e; }
+.q-card.partial { border-color: #f59e0b; }
+
+/* ── Result after grading ── */
+.result {
+  display: none; margin-top: 8px; padding: 8px 12px;
+  background: #fefcf5; border: 1px solid var(--card-border);
+  border-radius: 4px; font-size: 0.9em; line-height: 1.6;
+}
+.result .badge {
+  display: inline-block; padding: 1px 9px; border-radius: 3px;
+  font-weight: 700; font-size: 0.82em; margin-right: 6px;
+}
+.badge-ok  { background: var(--correct-bg); color: #166534; }
+.badge-no  { background: var(--wrong-bg); color: #991b1b; }
+.badge-ref { background: #dbeafe; color: #1e40af; }
+
+.result .explanation { margin-top: 4px; color: var(--ink); }
+.result .pitfall { color: #b45309; margin-top: 3px; font-size: 0.9em; }
+
+/* ── Grading button ── */
+.grading-bar { text-align: center; margin: 20px 0; }
+.grading-bar button {
+  font-size: 1em; padding: 8px 32px; background: var(--accent);
+  color: #fff; border: none; border-radius: var(--radius);
+  cursor: pointer; font-weight: 600; letter-spacing: 0.3px;
+}
+.grading-bar button:hover     { background: var(--accent-hover); }
+.grading-bar button:disabled  { background: #bbb; cursor: not-allowed; }
+
+/* ── Fill-in-blank inputs ── */
+.fill-input {
+  border: 1px solid var(--card-border); border-radius: 3px;
+  padding: 2px 8px; font-family: inherit; font-size: 0.95em;
+  background: #fefcf5; width: 140px; vertical-align: middle;
+  transition: border-color .12s;
+}
+.fill-input:focus { outline: none; border-color: var(--accent); }
+.fill-input.fill-ok { border-color: var(--correct); background: var(--correct-bg); }
+.fill-input.fill-no { border-color: var(--wrong); background: var(--wrong-bg); }
+/* stacked blanks (fill questions whose blank markers aren't in the text) */
+.fill-blank-row { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+.fill-blank-row .fill-input { flex: 1; min-width: 0; width: auto; }
+.fill-tag { font-weight: 600; font-size: 0.9em; color: var(--ink-light); white-space: nowrap; }
+
+/* ── Pasted image preview ── */
+.paste-img-wrap {
+  margin-top: 6px; position: relative; display: inline-block; max-width: 100%;
+}
+.paste-img-wrap img {
+  max-width: 100%; max-height: 240px; border-radius: 4px;
+  border: 1px solid var(--divider); display: block;
+}
+.paste-img-remove {
+  position: absolute; top: 3px; right: 3px; width: 20px; height: 20px;
+  background: rgba(0,0,0,0.55); color: #fff; border: none; border-radius: 50%;
+  cursor: pointer; font-size: 12px; line-height: 20px; text-align: center; padding: 0;
+}
+
+/* ── AI批改 save-for-grading button ── */
+.save-bar { text-align: center; margin: 10px 0 4px; }
+.save-bar button {
+  font-size: 0.95em; padding: 7px 22px; background: #7c5ccc;
+  color: #fff; border: none; border-radius: var(--radius);
+  cursor: pointer; font-weight: 600;
+}
+.save-bar button:hover { background: #6748b4; }
+
+/* ── Grade export modal ── */
+#epa-grade-modal {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.62);
+  z-index: 9998; align-items: center; justify-content: center;
+}
+#epa-grade-modal.open { display: flex; }
+.epa-grade-dialog {
+  background: #fff; border-radius: 10px; padding: 24px 28px; max-width: 560px;
+  width: 90vw; box-shadow: 0 8px 32px rgba(0,0,0,0.22);
+}
+.epa-grade-dialog h3 { margin: 0 0 10px; font-size: 1.1em; }
+.epa-grade-dialog p {
+  color: var(--ink-light); font-size: 0.93em; margin: 0 0 12px; line-height: 1.6;
+}
+.epa-grade-cmd {
+  background: #1e1e2e; color: #e0e0e0; border-radius: 6px; padding: 10px 14px;
+  font-family: "Consolas","Monaco","Courier New",monospace; font-size: 0.88em;
+  word-break: break-all; margin-bottom: 12px; user-select: all; white-space: pre-wrap;
+}
+.epa-grade-dialog-btns { display: flex; gap: 10px; justify-content: flex-end; }
+.epa-grade-dialog-btns button {
+  padding: 7px 18px; border-radius: 6px; border: none; cursor: pointer;
+  font-size: 0.93em; font-weight: 600;
+}
+.btn-copy { background: var(--accent); color: #fff; }
+.btn-copy:hover { background: var(--accent-hover); }
+.btn-close-modal { background: #e5e5e5; color: var(--ink); }
+.btn-close-modal:hover { background: #d5d5d5; }
+
+
+
+/* ── Combined page: top tab bar (清单 | 题目) ──
+   Sticky so 清单/测试 switching stays reachable after scrolling. This replaces
+   the old floating FAB, which was pinned bottom-right and permanently covered
+   (and click-blocked) the bottom-right slide card of the PPT 对照 rail. */
+#epa-tabs { position: sticky; top: 4px; z-index: 1000;
+  display: flex; gap: 0; justify-content: center; margin: 6px auto 22px;
+  max-width: 520px; border: 1px solid var(--divider); border-radius: 10px; overflow: hidden;
+  background: var(--paper); box-shadow: 0 2px 10px rgba(0,0,0,0.10); }
+#epa-tabs .tab-btn { flex: 1; padding: 10px 18px; cursor: pointer; border: none;
+  background: var(--paper-dark); color: var(--ink-light); font-size: 1.02em; font-weight: 600;
+  font-family: inherit; transition: background .15s, color .15s; }
+#epa-tabs .tab-btn + .tab-btn { border-left: 1px solid var(--divider); }
+#epa-tabs .tab-btn.active { background: var(--accent); color: #fff; }
+#epa-tabs .tab-btn:not(.active):hover { background: #efe7d3; color: var(--ink); }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+/* keep the test readable/centered even though the body is wide for the rail */
+#panel-test { max-width: 980px; margin: 0 auto; }
+/* When the tab bar is pinned at the top, drop the sticky slide rail below it so
+   the bar never covers the first slide card. `top` only affects the PINNED
+   position — initial layout still top-aligns the rail with the notes column. */
+.kn-rail { top: 60px; max-height: calc(100vh - 74px); }
+@media print { #epa-tabs { position: static; display: none; } .tab-panel { display: block !important; } }
+
+</style>
+</head>
+<body>
+
+<header id="exampass-header">
+  <div class="header-left"><span class="header-brand">ExamPass Assistant</span></div>
+  <div class="header-right"><span class="header-url">github.com/WUBING2023/ExamPass-Assistant</span></div>
+</header>
+<hr class="header-divider">
+
+<h1>第5章 个人信息保护法：告知同意、个人权利与罚则</h1><div id="epa-tabs" class="no-print"><button class="tab-btn active" data-tab="kn">📖 知识清单</button><button class="tab-btn" data-tab="test">📝 章节测试</button></div><div id="panel-kn" class="tab-panel active"><h1></h1>
+<div class="toc">
+<h2>目录</h2>
+<ul>
+<li><a href="#s42859120">一、适用范围与域外效力 必考</a></li>
+<li><a href="#s87475014">二、处理个人信息的合法性基础 必考</a></li>
+<li><a href="#s56588574">三、告知—同意规则 必考</a></li>
+  <li><a href="#s90644922">3.1 告知义务 重点</a></li>
+  <li><a href="#s55222213">3.2 同意的三项要求 必考</a></li>
+  <li><a href="#s14735991">3.3 需要单独同意的情形 必考</a></li>
+<li><a href="#s52069353">四、敏感个人信息 必考</a></li>
+<li><a href="#s78902553">五、个人在个人信息处理活动中的权利 必考</a></li>
+<li><a href="#s34139308">六、处理者义务与影响评估 重点</a></li>
+<li><a href="#s19755476">七、法律责任：行政处罚、侵权与公益诉讼 必考</a></li>
+<li><a href="#s68117951">八、三部法律的罚则对照 必考</a></li>
+</ul>
+</div>
+<p class="backlink"><a href="00-目录.html">&larr; 返回目录</a></p>
+
+<h2 id="s42859120">一、适用范围与域外效力 <span class="tag-must">必考</span></h2>
+<div class="tldr">原则属地——境内处理境内自然人个人信息即适用；例外属人＋效果——境外处理境内自然人个人信息，只要「以向境内提供产品服务为目的」或「分析评估境内自然人行为」，也适用本法。</div>
+<p><span class="kp">第3条第1款：</span><span class="exp">在中华人民共和国境内处理自然人个人信息的活动，适用本法。</span></p>
+<p><span class="kp">第3条第2款 域外适用三种情形：</span><span class="exp">（一）以向境内自然人提供产品或者服务为目的；（二）分析、评估境内自然人的行为；（三）法律、行政法规规定的其他情形。</span></p>
+<p><span class="kp">配套义务：</span><span class="exp">第53条要求上述境外处理者在境内设立专门机构或者指定代表，负责处理个人信息保护相关事务，并将名称或代表姓名、联系方式报送履行个人信息保护职责的部门。</span></p>
+<blockquote>易错：把域外适用条件写成「只要服务器在境外就适用」。正解是看行为指向——目的指向境内自然人，或者分析评估境内自然人的行为。</blockquote>
+
+<h2 id="s87475014">二、处理个人信息的合法性基础 <span class="tag-must">必考</span></h2>
+<div class="tldr">第13条七项基础：同意｜合同与人力资源管理所必需｜法定职责或法定义务｜突发公共卫生事件与紧急情况｜新闻报道与舆论监督｜已合法公开的信息｜其他法定情形。第二项至第七项不需要取得同意。</div>
+<p><span class="exp">（一）取得个人的同意；（二）为订立、履行个人作为一方当事人的合同所必需，或者按照依法制定的劳动规章制度和依法签订的集体合同实施人力资源管理所必需；（三）为履行法定职责或者法定义务所必需；（四）为应对突发公共卫生事件，或者紧急情况下为保护自然人的生命健康和财产安全所必需；（五）为公共利益实施新闻报道、舆论监督等行为，在合理的范围内处理；（六）依照本法规定在合理的范围内处理个人自行公开或者其他已经合法公开的个人信息；（七）法律、行政法规规定的其他情形。</span></p>
+<p><span class="kp">关键区分：</span><span class="exp">同意只是七项基础之一，不是唯一基础。有第（二）至（七）项情形的，不需要取得个人同意。</span></p>
+
+<h2 id="s56588574">三、告知—同意规则 <span class="tag-must">必考</span></h2>
+<div class="tldr">双层结构：一般同意（自愿、明确、充分知情）＋ 单独同意（法定情形，弹窗式、一事一议）。个人有权撤回同意，且撤回不得被拒绝提供服务。</div>
+<h3 id="s90644922">3.1 告知义务 <span class="tag-key">重点</span></h3>
+<p><span class="kp">第17条 告知四项：</span><span class="exp">处理者名称或姓名和联系方式；处理目的、处理方式，处理的个人信息种类、保存期限；个人行使权利的方式和程序；法律、行政法规规定应当告知的其他事项。变更的，应告知变更部分；通过处理规则告知的，规则应当公开并便于查阅和保存。</span></p>
+<p><span class="kp">第18条 例外：</span><span class="exp">有法律、行政法规规定应当保密或者不需要告知的，可以不告知；紧急情况下无法及时告知的，应在紧急情况消除后及时告知。</span></p>
+<h3 id="s55222213">3.2 同意的三项要求 <span class="tag-must">必考</span></h3>
+<p><span class="kp">第14条：</span><span class="exp">同意应由个人在<strong>充分知情</strong>的前提下<strong>自愿、明确</strong>作出；法律、行政法规规定应当取得单独同意或书面同意的，从其规定；处理目的、方式、种类发生变更的，应当重新取得同意。</span></p>
+<p><span class="kp">第15条 撤回同意权：</span><span class="exp">个人有权撤回同意，处理者应当提供便捷的撤回方式；撤回不影响撤回前已进行的处理活动的效力。</span></p>
+<p><span class="kp">第16条 拒绝捆绑：</span><span class="exp">处理者不得以个人不同意处理或撤回同意为由，拒绝提供产品或服务；处理个人信息属于提供产品或服务所必需的除外。</span></p>
+<h3 id="s14735991">3.3 需要单独同意的情形 <span class="tag-must">必考</span></h3>
+<p><span class="exp">依条文归纳至少五处：处理<strong>敏感个人信息</strong>（第29条）；向其他处理者<strong>提供</strong>个人信息（第23条）；<strong>公开</strong>个人信息（第25条）；在<strong>公共场所安装图像采集、个人身份识别设备</strong>所收集的个人图像、身份识别信息用于其他目的（第26条）；<strong>向境外提供</strong>个人信息（第39条）。</span></p>
+<div class="checkpoint">某 App 以「不同意就不给用」逼迫用户同意收集通讯录，是否合法？<details class="cp-answer"><summary>参考答案</summary>不合法。第16条明确禁止以个人不同意处理或撤回同意为由拒绝提供产品或服务，除非处理个人信息属于提供该产品或服务所必需。通讯录信息并非提供基础服务所必需，不得捆绑索取；违反的依第66条处罚。</details></div>
+
+<h2 id="s52069353">四、敏感个人信息 <span class="tag-must">必考</span></h2>
+<p><span class="kp">第28条 定义：</span><span class="exp">敏感个人信息是一旦泄露或者非法使用，容易导致自然人的人格尊严受到侵害或者人身、财产安全受到危害的个人信息，包括<strong>生物识别、宗教信仰、特定身份、医疗健康、金融账户、行踪轨迹</strong>等信息，以及<strong>不满十四周岁未成年人的个人信息</strong>。</span></p>
+<p><span class="kp">第29条：</span><span class="exp">处理敏感个人信息应当取得个人的<strong>单独同意</strong>；法律、行政法规规定应当取得书面同意的，从其规定。</span></p>
+<p><span class="kp">第31条：</span><span class="exp">处理不满十四周岁未成年人个人信息的，应当取得未成年人的父母或者其他监护人的同意，并制定专门的个人信息处理规则。</span></p>
+<blockquote>易错：把「不满十四周岁未成年人的个人信息」排除在敏感个人信息之外。它是第28条明文列举的最后一项。</blockquote>
+
+<h2 id="s78902553">五、个人在个人信息处理活动中的权利 <span class="tag-must">必考</span></h2>
+<div class="tldr">第44条至第50条：知情权与决定权、查阅复制权（含可携带）、更正补充权、删除权、解释说明权、死者近亲属权利、申请受理机制与诉权。</div>
+<table>
+<tr><th>条文</th><th>权利</th><th>要点</th></tr>
+<tr><td>第44条</td><td>知情权、决定权</td><td>有权限制或拒绝他人对其个人信息进行处理</td></tr>
+<tr><td>第45条</td><td>查阅、复制权；可携带权</td><td>符合网信部门规定条件的，处理者应提供转移的途径</td></tr>
+<tr><td>第46条</td><td>更正、补充权</td><td>处理者应当核实并及时更正、补充</td></tr>
+<tr><td>第47条</td><td>删除权</td><td>处理目的已实现或不再必要、停止提供服务或保存期满、撤回同意、违法违约处理等五种情形，处理者应主动删除；未删除的，个人有权请求删除</td></tr>
+<tr><td>第48条</td><td>解释说明权</td><td>有权要求对处理规则进行解释说明</td></tr>
+<tr><td>第49条</td><td>死者近亲属权利</td><td>为自身合法、正当利益，可对死者信息行使查阅、复制、更正、删除等权利；死者生前另有安排的除外</td></tr>
+<tr><td>第50条</td><td>申请受理机制与诉权</td><td>处理者应建立便捷的申请受理和处理机制；拒绝的应说明理由，个人可向法院起诉</td></tr>
+</table>
+<p><span class="kp">第47条第2款：</span><span class="exp">保存期限未届满，或删除在技术上难以实现的，处理者应当<strong>停止除存储和采取必要安全保护措施之外的处理</strong>——即「停止处理」而非「必须物理删除」。</span></p>
+
+<h2 id="s34139308">六、处理者义务与影响评估 <span class="tag-key">重点</span></h2>
+<p><span class="kp">第51条 六项措施：</span><span class="exp">制定内部管理制度和操作规程；对个人信息实行分类管理；采取加密、去标识化等安全技术措施；合理确定操作权限并定期培训；制定并组织实施安全事件应急预案；其他法定措施。</span></p>
+<p><span class="kp">第52条：</span><span class="exp">处理个人信息达到国家网信部门规定数量的处理者，应当指定<strong>个人信息保护负责人</strong>，公开其联系方式并报送履行个人信息保护职责的部门。</span></p>
+<p><span class="kp">第54条：</span><span class="exp">应当<strong>定期</strong>对其处理个人信息遵守法律、行政法规的情况进行<strong>合规审计</strong>。</span></p>
+<p><span class="kp">第55条 影响评估五种情形：</span><span class="exp">处理敏感个人信息；利用个人信息进行自动化决策；委托处理、向其他处理者提供、公开个人信息；向境外提供个人信息；其他对个人权益有重大影响的处理活动。</span></p>
+<p><span class="kp">第56条 评估三项内容：</span><span class="exp">处理目的、处理方式等是否合法、正当、必要；对个人权益的影响及安全风险；所采取的保护措施是否合法、有效并与风险程度相适应。评估报告和处理情况记录应当至少保存<strong>三年</strong>。</span></p>
+<p><span class="kp">第57条 泄露通知：</span><span class="exp">发生或可能发生泄露、篡改、丢失的，立即采取补救措施，并通知履行个人信息保护职责的部门和个人；通知内容包括信息种类、原因、可能造成的危害，补救措施与个人可采取的减轻危害措施，处理者联系方式。若采取措施能有效避免危害，可不通知个人，但部门认为可能造成危害的，有权要求通知。</span></p>
+<p><span class="kp">第58条 大型平台特别义务：</span><span class="exp">提供重要互联网平台服务、用户数量巨大、业务类型复杂的处理者，应建立健全合规制度体系并成立主要由外部成员组成的独立机构监督；制定公开公平公正的平台规则；对严重违法的平台内提供者停止提供服务；定期发布个人信息保护社会责任报告。</span></p>
+
+<h2 id="s19755476">七、法律责任：行政处罚、侵权与公益诉讼 <span class="tag-must">必考</span></h2>
+<div class="tldr">第66条双档罚则：一般情形责令改正、警告、没收违法所得，拒不改正的并处 100 万元以下罚款；情节严重的，5000 万元以下或上一年度营业额 5% 以下罚款，并可责令暂停业务、停业整顿、吊销许可或营业执照。第69条过错推定；第70条公益诉讼。</div>
+<p><span class="kp">第66条第1款：</span><span class="exp">违反本法处理个人信息或未履行保护义务的，由履行个人信息保护职责的部门责令改正、给予警告、没收违法所得，对违法处理个人信息的应用程序责令暂停或终止提供服务；拒不改正的，并处<strong>一百万元以下</strong>罚款；对直接负责的主管人员和其他直接责任人员处一万元以上十万元以下罚款。</span></p>
+<p><span class="kp">第66条第2款 情节严重：</span><span class="exp">由省级以上履行个人信息保护职责的部门责令改正、没收违法所得，并处<strong>五千万元以下或者上一年度营业额百分之五以下</strong>罚款，并可以责令暂停相关业务或停业整顿、通报有关主管部门吊销业务许可或营业执照；对直接负责的主管人员和其他直接责任人员处十万元以上一百万元以下罚款，并可以决定<strong>禁止其在一定期限内担任相关企业的董事、监事、高级管理人员和个人信息保护负责人</strong>。</span></p>
+<p><span class="kp">第69条 过错推定责任：</span><span class="exp">处理个人信息侵害个人信息权益造成损害，<strong>个人信息处理者不能证明自己没有过错的</strong>，应当承担损害赔偿等侵权责任。赔偿数额按个人因此受到的损失或者处理者因此获得的利益确定；难以确定的，根据实际情况确定。</span></p>
+<p><span class="kp">第70条 公益诉讼：</span><span class="exp">侵害众多个人的权益的，人民检察院、法律规定的消费者组织和由国家网信部门确定的组织可以依法向人民法院提起诉讼。</span></p>
+<p><span class="kp">第67条、第71条：</span><span class="exp">违法行为依照有关法律、行政法规的规定记入信用档案并予以公示；构成违反治安管理行为的依法给予治安管理处罚，构成犯罪的依法追究刑事责任。</span></p>
+<blockquote>易错：把第66条的「一百万元以下」当成最高处罚。真正的最高档是第2款「五千万元以下或者上一年度营业额百分之五以下」，且须由省级以上部门作出。</blockquote>
+
+<h2 id="s68117951">八、三部法律的罚则对照 <span class="tag-must">必考</span></h2>
+<table>
+<tr><th>法律</th><th>一般违法</th><th>严重／特别严重</th><th>条文</th></tr>
+<tr><td>个人信息保护法</td><td>拒不改正：100 万元以下；责任人 1 万至 10 万元</td><td>情节严重：5000 万元以下或上一年度营业额 5% 以下；责任人 10 万至 100 万元，并可处从业禁止</td><td>第66条</td></tr>
+<tr><td>数据安全法</td><td>不履行第27、29、30条义务：5 万至 50 万元；责任人 1 万至 10 万元</td><td>拒不改正或造成大量数据泄露：50 万至 200 万元；责任人 5 万至 20 万元</td><td>第45条</td></tr>
+<tr><td>数据安全法（出境）</td><td>违规向境外提供重要数据：10 万至 100 万元</td><td>情节严重：100 万至 1000 万元；责任人 10 万至 100 万元</td><td>第46条</td></tr>
+<tr><td>网络安全法（2025修正）</td><td>不履行第23、27条义务：1 万至 5 万元；关基运营者 5 万至 10 万元</td><td>严重危害后果：50 万至 200 万元；特别严重：200 万至 1000 万元；责任人 20 万至 100 万元</td><td>第61条</td></tr>
+</table>
+<p><span class="exp">记忆锚点：个人信息保护法＝「5000万／5%」；数据安全法＝「200万、出境1000万」；网络安全法2025修正＝「1000万封顶」。三者叠加适用时，同一行为可能同时触发多部法律的处罚。</span></p></div><div id="panel-test" class="tab-panel"><h2 style="text-align:center">章节测试</h2>
+<p style="text-align:center;color:var(--ink-light);font-size:0.95em">无官方重点·按数据安全法同等难度整理 ｜ 满分 100 分，建议 22 分钟</p>
+
+<div id="score-box"><div class="score-num" id="score-num">0</div><div class="score-label">总分</div></div>
+<div id="questions-container"></div>
+<div class="grading-bar no-print"><button onclick="gradeAll()" id="grade-btn">提交批改</button></div>
+<div class="save-bar no-print"><button onclick="saveForGrading()">🤖 AI一键批改</button></div>
+<div id="epa-grade-modal"><div class="epa-grade-dialog"><h3>📋 AI批改任务已生成</h3><p>答案已下载为 JSON 文件（通常在<strong>下载</strong>文件夹）。将以下命令发送给 Claude Code EPA skill，AI 会自动批改并生成报告：</p><div class="epa-grade-cmd" id="epa-grade-cmd-text">/exampass grade "&lt;路径&gt;"</div><p style="font-size:0.85em;color:#999;margin:0 0 14px">将 &lt;路径&gt; 替换为刚下载的 JSON 文件的完整路径。</p><div class="epa-grade-dialog-btns"><button class="btn-copy" id="epa-grade-copy-btn" onclick="__epaCopyGradeCmd()">复制命令</button><button class="btn-close-modal" onclick="__epaCloseGradeModal()">关闭</button></div></div></div></div>
+
+
+<script>
+var Q = [{"type": "choice", "points": 4, "question": "《个人信息保护法》的域外适用情形不包括（）", "options": ["以向境内自然人提供产品或者服务为目的", "分析、评估境内自然人的行为", "法律、行政法规规定的其他情形", "境外处理者在境外处理境外自然人信息且不涉及境内"], "answer": 3, "explanation": "第3条第2款列举三种情形。仅处理境外自然人信息且不指向境内目的的，不适用本法。", "pitfall": "域外适用看「行为指向」而非「服务器位置」。"}, {"type": "choice", "points": 4, "question": "根据《个人信息保护法》，处理个人信息的合法性基础共有（）", "options": ["三项", "五项", "七项", "九项"], "answer": 2, "explanation": "第13条第1款列举七项，其中第（二）至（七）项不需要取得个人同意。", "pitfall": "同意只是七项之一，不是唯一基础。"}, {"type": "choice", "points": 4, "question": "处理敏感个人信息应当取得（）", "options": ["概括同意", "单独同意", "口头同意", "默示同意"], "answer": 1, "explanation": "第29条：处理敏感个人信息应当取得个人的单独同意；法律、行政法规规定应当取得书面同意的，从其规定。", "pitfall": "需要单独同意的情形至少五处，必须能列举。"}, {"type": "choice", "points": 4, "question": "下列不属于《个人信息保护法》第28条列举的敏感个人信息的是（）", "options": ["生物识别信息", "行踪轨迹", "金融账户", "公开的企业工商登记信息"], "answer": 3, "explanation": "第28条列举生物识别、宗教信仰、特定身份、医疗健康、金融账户、行踪轨迹等信息以及不满十四周岁未成年人的个人信息。公开的企业工商登记信息不属于个人信息。", "pitfall": "「不满十四周岁未成年人的个人信息」也是敏感个人信息。"}, {"type": "choice", "points": 4, "question": "个人请求删除个人信息，而删除在技术上难以实现、保存期限又未届满的，处理者应当（）", "options": ["拒绝请求并说明理由", "必须物理销毁存储介质", "停止除存储和采取必要安全保护措施之外的处理", "将信息转移给第三方保管"], "answer": 2, "explanation": "第47条第2款规定的「停止处理」义务，是删除权的技术性替代方案。", "pitfall": "不是「必须删除」，而是「停止处理」。"}, {"type": "choice", "points": 4, "question": "个人信息保护影响评估报告和处理情况记录应当至少保存（）", "options": ["一年", "三年", "五年", "永久"], "answer": 1, "explanation": "第56条第2款：至少保存三年。", "pitfall": "与数据出境安全评估的3年有效期数字相同但性质不同。"}, {"type": "choice", "points": 4, "question": "《个人信息保护法》第66条第2款规定的情节严重情形，最高罚款为（）", "options": ["一百万元", "五百万元", "一千万元", "五千万元或者上一年度营业额百分之五"], "answer": 3, "explanation": "责令改正、没收违法所得，并处五千万元以下或者上一年度营业额百分之五以下罚款，并可责令暂停业务、停业整顿、吊销许可或营业执照；对责任人可处从业禁止。", "pitfall": "第1款的「一百万元以下」不是最高档。"}, {"type": "choice", "points": 4, "question": "处理个人信息侵害个人信息权益造成损害，举证责任分配规则是（）", "options": ["个人证明处理者有过错", "处理者不能证明自己没有过错的，应当承担侵权责任", "双方平均分担举证责任", "无需证明过错，一律承担无过错责任"], "answer": 1, "explanation": "第69条采过错推定：处理者不能证明自己没有过错的，应承担损害赔偿等侵权责任。", "pitfall": "过错推定 ≠ 无过错责任。"}, {"type": "choice", "points": 4, "question": "下列主体中可以依法对侵害众多个人的个人信息权益的行为提起公益诉讼的是（）", "options": ["任何公民个人", "人民检察院、法律规定的消费者组织和由国家网信部门确定的组织", "仅省级以上网信部门", "仅行业自律组织"], "answer": 1, "explanation": "第70条规定的三类主体。", "pitfall": "网信部门本身是行政机关，提起的是行政处罚而非公益诉讼。"}, {"type": "choice", "points": 4, "question": "处理个人信息达到国家网信部门规定数量的处理者，应当（）", "options": ["指定个人信息保护负责人，公开其联系方式并报送履行个人信息保护职责的部门", "每年向公安机关备案全部个人信息", "将全部数据存储在境内", "必须委托第三方进行年度审计"], "answer": 0, "explanation": "第52条。第54条另有定期合规审计义务，但并非「必须委托第三方」。", "pitfall": "第52条与第54条是两项不同义务。"}, {"type": "multi", "points": 5, "question": "下列情形中需要取得个人单独同意的有（）", "options": ["处理敏感个人信息", "向其他个人信息处理者提供个人信息", "向境外提供个人信息", "为履行法定职责处理个人信息"], "answer": [0, 1, 2], "explanation": "依第29条、第23条、第25条、第26条、第39条，处理敏感个人信息、对外提供、公开、公共场所图像用于其他目的、向境外提供均需单独同意；为履行法定职责属于第13条第（三）项的合法性基础，不需同意。", "pitfall": "法定职责情形根本不需要同意，谈不上单独同意。"}, {"type": "multi", "points": 5, "question": "个人信息处理者依第51条应当采取的措施包括（）", "options": ["制定内部管理制度和操作规程", "对个人信息实行分类管理", "采取相应的加密、去标识化等安全技术措施", "合理确定操作权限并定期对从业人员进行安全教育和培训"], "answer": [0, 1, 2, 3], "explanation": "第51条共六项，另有制定并组织实施安全事件应急预案及其他法定措施。", "pitfall": "四项全对。"}, {"type": "multi", "points": 5, "question": "应当事前进行个人信息保护影响评估的情形包括（）", "options": ["处理敏感个人信息", "利用个人信息进行自动化决策", "委托处理个人信息、向其他处理者提供、公开个人信息", "向境外提供个人信息"], "answer": [0, 1, 2, 3], "explanation": "第55条共五项，另有「其他对个人权益有重大影响的个人信息处理活动」这一兜底项。", "pitfall": "第（五）项兜底容易被漏记。"}, {"type": "multi", "points": 5, "question": "关于个人信息泄露通知，下列表述正确的有（）", "options": ["应当立即采取补救措施", "应当通知履行个人信息保护职责的部门和个人", "通知内容包括信息种类、原因、可能造成的危害以及处理者联系方式", "采取措施能有效避免危害的，可以不通知个人"], "answer": [0, 1, 2, 3], "explanation": "第57条。部门认为可能造成危害的，仍有权要求处理者通知个人。", "pitfall": "「可以不通知个人」有前置条件且可被部门推翻。"}, {"type": "tf", "points": 2, "question": "个人信息处理者可以以个人不同意为由拒绝提供产品或者服务。", "answer": false, "explanation": "错。第16条禁止以不同意处理或撤回同意为由拒绝提供产品或服务；处理个人信息属于提供产品或服务所必需的除外。", "pitfall": "例外情形是「所必需」。"}, {"type": "tf", "points": 2, "question": "个人撤回同意后，撤回前基于同意已进行的处理活动仍然有效。", "answer": true, "explanation": "对。第15条第2款：撤回同意不影响撤回前基于个人同意已进行的个人信息处理活动的效力。", "pitfall": "撤回去向不溯及既往。"}, {"type": "tf", "points": 2, "question": "处理不满十四周岁未成年人的个人信息，应当取得未成年人本人的同意即可。", "answer": false, "explanation": "错。第31条要求取得未成年人的父母或者其他监护人的同意，并制定专门的个人信息处理规则。", "pitfall": "监护人同意＋专门处理规则，两项并列。"}, {"type": "tf", "points": 2, "question": "自然人死亡的，其近亲属为了自身的合法、正当利益，可以对死者的相关个人信息行使查阅、复制、更正、删除等权利，死者生前另有安排的除外。", "answer": true, "explanation": "对。第49条的死者个人信息保护条款。", "pitfall": "「死者生前另有安排」是除外条件。"}, {"type": "tf", "points": 2, "question": "提供重要互联网平台服务、用户数量巨大、业务类型复杂的个人信息处理者，应当成立主要由内部管理人员组成的机构对个人信息保护情况进行监督。", "answer": false, "explanation": "错。第58条要求成立主要由<strong>外部成员</strong>组成的独立机构进行监督。", "pitfall": "「外部成员」是采分点。"}, {"type": "fill", "points": 2, "question": "处理个人信息应当遵循合法、正当、必要和____原则，不得通过误导、欺诈、胁迫等方式处理。", "answer": ["诚信"], "explanation": "第5条。"}, {"type": "fill", "points": 2, "question": "个人信息的保存期限应当为实现处理目的所必要的____时间。", "answer": ["最短"], "explanation": "第19条。"}, {"type": "fill", "points": 2, "question": "处理敏感个人信息应当取得个人的____同意。", "answer": ["单独"], "explanation": "第29条。"}, {"type": "fill", "points": 2, "question": "个人信息处理者应当定期对其处理个人信息遵守法律、行政法规的情况进行合规____。", "answer": ["审计"], "explanation": "第54条。"}, {"type": "fill", "points": 2, "question": "处理个人信息侵害个人信息权益造成损害，个人信息处理者不能证明自己没有____的，应当承担损害赔偿等侵权责任。", "answer": ["过错"], "explanation": "第69条的过错推定规则。"}, {"type": "short", "points": 5, "question": "简述《个人信息保护法》第13条规定的处理个人信息的合法性基础，并说明同意与其他基础的关系。", "answer": "参考答案：第13条列举七项基础——取得个人同意；为订立、履行个人作为一方当事人的合同所必需，或按依法制定的劳动规章制度和依法签订的集体合同实施人力资源管理所必需；为履行法定职责或法定义务所必需；为应对突发公共卫生事件或紧急情况下保护自然人生命健康和财产安全所必需；为公共利益实施新闻报道、舆论监督等在合理范围内处理；依法在合理范围内处理个人自行公开或其他已经合法公开的个人信息；法律、行政法规规定的其他情形。关系上，同意只是七项基础之一，有第（二）至（七）项情形的，不需取得个人同意；同意须由个人在充分知情前提下自愿、明确作出，且个人有权撤回。", "explanation": "七项＋「同意非唯一」＋同意三要件（自愿、明确、充分知情）是采分点。", "pitfall": "把同意当唯一合法性基础是最常见误解。"}, {"type": "short", "points": 5, "question": "简述个人在个人信息处理活动中享有的权利。", "answer": "参考答案：第44条知情权、决定权，有权限制或拒绝他人处理；第45条查阅、复制权，符合条件的还可请求转移（可携带权）；第46条更正、补充权；第47条删除权，五种情形下处理者应主动删除，未删除的个人有权请求删除，技术上难以实现或保存期满的应停止除存储和必要安全保护措施外的处理；第48条要求解释说明处理规则的权利；第49条死者近亲属为自身合法正当利益可行使查阅、复制、更正、删除等权利；第50条要求处理者建立便捷的申请受理和处理机制，拒绝应说明理由，个人可诉。", "explanation": "按条文顺序列举最稳，注意第47条第2款的「停止处理」替代表述。", "pitfall": "漏答第50条的机制义务与诉权。"}, {"type": "essay", "points": 10, "question": "论述《个人信息保护法》的法律责任体系，并与《数据安全法》《网络安全法》的罚则作比较。", "answer": "参考答案要点：（1）行政处罚双档结构：第66条第1款，违反本法处理个人信息或未履行保护义务的，责令改正、警告、没收违法所得，对违法处理个人信息的应用程序责令暂停或终止提供服务；拒不改正的并处一百万元以下罚款，对直接负责的主管人员和其他直接责任人员处一万元以上十万元以下罚款。第2款情节严重，由省级以上履行个人信息保护职责的部门责令改正、没收违法所得，并处五千万元以下或者上一年度营业额百分之五以下罚款，可责令暂停相关业务或停业整顿、通报吊销业务许可或营业执照；对责任人处十万元以上一百万元以下罚款，并可决定禁止其在一定期限内担任相关企业的董事、监事、高级管理人员和个人信息保护负责人。（2）民事责任：第69条采过错推定，处理者不能证明自己没有过错的应承担损害赔偿等侵权责任；赔偿数额按个人受到的损失或处理者获得的利益确定，难以确定的由法院根据实际情况确定；第70条确立公益诉讼，人民检察院、法律规定的消费者组织和国家网信部门确定的组织可提起诉讼。（3）信用与刑事责任：第67条记入信用档案并公示，第71条构成治安违法或犯罪的依法追究。（4）横向比较：数据安全法第45条一般违法五万至五十万元、严重后果五十万至二百万元，第46条违规向境外提供重要数据一般十万元至一百万元、情节严重一百万元至一千万元；网络安全法2025年修正将罚则大幅提高，第61条对不履行网络安全保护义务的一般情形处一万元至五万元（关基运营者五万元至十万元），造成严重危害后果处五十万元至二百万元，特别严重处二百万元至一千万元，对责任人处二十万元至一百万元。（5）评价：三法形成「个人信息—数据—网络」三层责任梯度，罚则上限趋向统一（千万元级），并普遍引入双罚制（罚企业＋罚责任人）、从业禁止与信用惩戒，体现过罚相当与协同监管；同一行为可能同时触发多部法律，需按一事不二罚原则与特别法优于一般法规则协调适用。", "explanation": "论述按「行政处罚—民事—信用与刑事—横向比较—评价」五段展开，必须有具体条文与数额。", "pitfall": "只答「情节严重罚五千万」而不答第1款的一般情形与双罚制。"}];
+var LABELS = {"page_title": "章节测试", "section": {"choice": "一、选择题", "multi": "二、多选题", "tf": "三、判断题", "fill": "四、填空题", "short": "五、简答题", "calc": "六、计算题", "code": "七、代码题", "essay": "八、问答题", "comprehensive": "九、综合题"}, "section_order": ["choice", "multi", "tf", "fill", "short", "calc", "code", "essay", "comprehensive"], "points_suffix": "分", "true_label": "正确", "false_label": "错误", "placeholder": "在此作答...", "code_placeholder": "在此编写代码...", "pitfall_prefix": "易错提醒：", "correct_label": "正确", "wrong_label": "错误", "partial_label": "部分正确", "answer_prefix": "正确答案：", "reference_label": "参考答案", "graded_label": "已批改", "grade_button": "提交批改", "score_label": "总分", "duration_prefix": "满分 100 分 | 建议 ", "duration_suffix": " 分钟 | 选择答案后点击提交批改"};
+var __epaImages = {}; // { qid: [dataUrl, ...] } — pasted images per answer field
+
+// ─── Answer normalization (robust to how the JSON was authored) ──────
+// tf / choice answers may arrive as int index, boolean, letter ("A"),
+// or label string ("正确"/"错误"/"对"/"错"). All are coerced to an
+// option index so grading never silently fails on a type mismatch.
+
+function tfAnswerIndex(ans) {
+  // option 0 = true_label (正确), option 1 = false_label (错误)
+  // boolean: true → 正确(0), false → 错误(1)
+  if (typeof ans === 'boolean') return ans ? 0 : 1;
+  // number: treat as boolean (0=false→错误(1), non-zero=true→正确(0))
+  if (typeof ans === 'number') return ans ? 0 : 1;
+  var s = ('' + ans).trim().toLowerCase();
+  var truthy = ['t', 'true', '正确', '对', '是', 'yes', 'y', '√', '✓'];
+  var falsy  = ['f', 'false', '错误', '错', '否', 'no', 'n', '×', 'x'];
+  if (truthy.indexOf(s) !== -1) return 0;
+  if (falsy.indexOf(s) !== -1) return 1;
+  return ans ? 0 : 1;
+}
+
+function choiceAnswerIndex(ans, options) {
+  if (typeof ans === 'number') return ans;
+  var s = ('' + ans).trim();
+  if (/^[A-Za-z]$/.test(s)) return s.toUpperCase().charCodeAt(0) - 65;
+  if (/^\d+$/.test(s)) return parseInt(s, 10);
+  if (options) {
+    for (var i = 0; i < options.length; i++) {
+      if (('' + options[i]).trim() === s) return i;
+    }
+  }
+  return parseInt(s, 10);
+}
+
+function multiAnswerSet(ans, options) {
+  var arr = Array.isArray(ans) ? ans : [ans];
+  var set = {};
+  for (var i = 0; i < arr.length; i++) {
+    set[choiceAnswerIndex(arr[i], options)] = true;
+  }
+  return set;
+}
+
+// Normalize free text for fill-in-the-blank comparison: trim, lowercase,
+// drop surrounding whitespace and common punctuation, unify full/half width.
+function normText(s) {
+  s = ('' + s).trim().toLowerCase();
+  s = s.replace(/[\s　]+/g, '');
+  s = s.replace(/[.,;:!?。，、；：！？“”"'（）()【】\[\]<>《》]/g, '');
+  // full-width ASCII -> half-width
+  s = s.replace(/[！-～]/g, function (c) {
+    return String.fromCharCode(c.charCodeAt(0) - 0xfee0);
+  });
+  return s;
+}
+
+// How many blanks does a fill question have? Count underscore / ＿ runs.
+function fillBlankCount(question) {
+  var m = ('' + question).match(/(_{2,}|＿+)/g);
+  return m ? m.length : 0;
+}
+
+// Coerce a fill `answer` into an array (one entry per blank) of accepted
+// answer lists. Handles: string, [synonyms], [[blank1 syns],[blank2 syns]].
+function fillBlankAnswers(ans, nBlanks) {
+  if (nBlanks < 1) nBlanks = 1;
+  if (!Array.isArray(ans)) return padBlanks([[ans]], nBlanks);
+  if (ans.length && Array.isArray(ans[0])) return padBlanks(ans, nBlanks);
+  // flat array of strings
+  if (nBlanks === 1) return [ans];                 // synonyms for one blank
+  if (ans.length === nBlanks) {                    // one answer per blank
+    return ans.map(function (a) { return [a]; });
+  }
+  return padBlanks([ans], nBlanks);                // ambiguous -> all on blank 1
+}
+
+function padBlanks(arr, n) {
+  var out = arr.slice(0, n);
+  while (out.length < n) out.push(['']);
+  return out;
+}
+
+// ─── Build ───────────────────────────────────────────────────────────
+
+function build() {
+  var container = document.getElementById('questions-container');
+  if (!container) { console.error('ExamPass: questions-container not found'); return; }
+
+  // Stable-sort questions by section order so headings group correctly
+  // regardless of input order.
+  var order = LABELS.section_order || [];
+  Q.forEach(function (q, i) { q._i = i; });
+  Q.sort(function (a, b) {
+    var oa = order.indexOf(a.type); if (oa === -1) oa = 99;
+    var ob = order.indexOf(b.type); if (ob === -1) ob = 99;
+    return oa - ob || a._i - b._i;
+  });
+
+  var h = '';
+  var sec = '';
+  var titles = LABELS.section;
+
+  for (var i = 0; i < Q.length; i++) {
+    var q = Q[i];
+    if (q.type !== sec) {
+      sec = q.type;
+      if (titles[q.type]) h += '<h3>' + titles[q.type] + '</h3>';
+    }
+
+    var qid = 'q' + i;
+    h += '<div class="q-card" id="card-' + qid + '">';
+    h += '<div class="q-num">' + (i + 1) + '. (' + q.points + ' ' + LABELS.points_suffix + ')</div>';
+
+    if (q.type === 'fill') {
+      h += '<div class="q-text">' + renderFill(q, qid) + '</div>';
+    } else {
+      h += '<div class="q-text">' + q.question + '</div>';
+    }
+
+    if (q.type === 'choice') {
+      var opts = q.options || [];
+      for (var j = 0; j < opts.length; j++) {
+        h += '<label class="option" id="opt-' + qid + '-' + j + '" onclick="sel(\'' + qid + '\',' + j + ')">';
+        h += '<input type="radio" name="' + qid + '" value="' + j + '">' + String.fromCharCode(65 + j) + '. ' + opts[j] + '</label>';
+      }
+    } else if (q.type === 'multi') {
+      var mopts = q.options || [];
+      for (var k = 0; k < mopts.length; k++) {
+        h += '<label class="option" id="opt-' + qid + '-' + k + '" onclick="toggle(\'' + qid + '\',' + k + ')">';
+        h += '<input type="checkbox" name="' + qid + '" value="' + k + '">' + String.fromCharCode(65 + k) + '. ' + mopts[k] + '</label>';
+      }
+    } else if (q.type === 'tf') {
+      h += '<label class="option" id="opt-' + qid + '-0" onclick="sel(\'' + qid + '\',0)">';
+      h += '<input type="radio" name="' + qid + '" value="0">' + LABELS.true_label + '</label>';
+      h += '<label class="option" id="opt-' + qid + '-1" onclick="sel(\'' + qid + '\',1)">';
+      h += '<input type="radio" name="' + qid + '" value="1">' + LABELS.false_label + '</label>';
+    } else if (q.type === 'fill') {
+      // inputs already rendered inline inside q-text
+    } else if (q.type === 'code') {
+      h += '<textarea class="q-textarea q-code" id="text-' + qid + '" placeholder="' + (LABELS.code_placeholder || LABELS.placeholder) + '" rows="8" spellcheck="false"></textarea>';
+    } else {
+      h += '<textarea class="q-textarea" id="text-' + qid + '" placeholder="' + LABELS.placeholder + '" rows="3"></textarea>';
+    }
+
+    h += '<div class="result" id="result-' + qid + '">';
+    h += '<span class="badge" id="badge-' + qid + '"></span><span id="correct-' + qid + '"></span>';
+    h += '<div class="explanation">' + (q.explanation || '') + '</div>';
+    if (q.pitfall) {
+      h += '<div class="pitfall">' + LABELS.pitfall_prefix + q.pitfall + '</div>';
+    }
+    h += '</div></div>';
+  }
+
+  container.innerHTML = h;
+  __epaPasteListeners(container);
+
+  if (window.MathJax && MathJax.typesetPromise) {
+    MathJax.typesetPromise([container]).catch(function (err) {
+      console.error('MathJax typeset error:', err);
+    });
+  }
+}
+
+// Render fill question text with inline <input> boxes replacing blanks.
+function renderFill(q, qid) {
+  var nBlanks = fillBlankCount(q.question);
+  var k = 0;
+  var html = ('' + q.question).replace(/(_{2,}|＿+)/g, function () {
+    var inp = '<input type="text" class="fill-input" id="fill-' + qid + '-' + k + '" autocomplete="off" spellcheck="false">';
+    k++;
+    return inp;
+  });
+  if (k === 0) {
+    // No markers in text -> append boxes based on answer shape, one per line
+    var n = fillBlankAnswers(q.answer, 1).length;
+    var ans = q.answer;
+    if (Array.isArray(ans)) n = Array.isArray(ans[0]) ? ans.length : (ans.length || 1);
+    if (n < 1) n = 1;
+    html += '<div>';
+    for (var b = 0; b < n; b++) {
+      html += '<div class="fill-blank-row">';
+      if (n > 1) html += '<span class="fill-tag">' + (b + 1) + '.</span>';
+      html += '<input type="text" class="fill-input" id="fill-' + qid + '-' + b + '" autocomplete="off" spellcheck="false">';
+      html += '</div>';
+    }
+    html += '</div>';
+  }
+  return html;
+}
+
+document.addEventListener('DOMContentLoaded', build);
+if (document.readyState === 'interactive' || document.readyState === 'complete') {
+  build();
+}
+
+// ─── Selection handlers ──────────────────────────────────────────────
+
+function sel(qid, idx) {
+  var prefix = 'opt-' + qid + '-';
+  var all = document.querySelectorAll('[id^="' + prefix + '"]');
+  for (var i = 0; i < all.length; i++) all[i].classList.remove('selected');
+  var target = document.getElementById('opt-' + qid + '-' + idx);
+  if (target) target.classList.add('selected');
+  var radio = document.querySelector('input[name="' + qid + '"][value="' + idx + '"]');
+  if (radio) radio.checked = true;
+}
+
+function toggle(qid, idx) {
+  var box = document.querySelector('input[name="' + qid + '"][value="' + idx + '"]');
+  var label = document.getElementById('opt-' + qid + '-' + idx);
+  if (!box) return;
+  box.checked = !box.checked;
+  if (label) label.classList.toggle('selected', box.checked);
+}
+
+// ─── Grading ─────────────────────────────────────────────────────────
+
+function gradeAll() {
+  var score = 0;
+  for (var i = 0; i < Q.length; i++) {
+    var q = Q[i];
+    var qid = 'q' + i;
+    var card = document.getElementById('card-' + qid);
+    var result = document.getElementById('result-' + qid);
+    var badge = document.getElementById('badge-' + qid);
+    var correctEl = document.getElementById('correct-' + qid);
+    if (!card || !result) continue;
+
+    result.style.display = 'block';
+
+    if (q.type === 'choice' || q.type === 'tf') {
+      score += gradeSingle(q, qid, card, badge, correctEl);
+    } else if (q.type === 'multi') {
+      score += gradeMulti(q, qid, card, badge, correctEl);
+    } else if (q.type === 'fill') {
+      score += gradeFill(q, qid, card, badge, correctEl);
+    } else {
+      card.classList.add('correct');
+      badge.className = 'badge badge-ref';
+      badge.textContent = LABELS.reference_label;
+    }
+  }
+
+  var sb = document.getElementById('score-box');
+  if (sb) {
+    sb.style.display = 'block';
+    document.getElementById('score-num').textContent = roundScore(score);
+    sb.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  var opts = document.querySelectorAll('.option');
+  for (var a = 0; a < opts.length; a++) opts[a].style.pointerEvents = 'none';
+  var tas = document.querySelectorAll('.q-textarea');
+  for (var b = 0; b < tas.length; b++) tas[b].disabled = true;
+  var fis = document.querySelectorAll('.fill-input');
+  for (var c = 0; c < fis.length; c++) fis[c].disabled = true;
+
+  var btn = document.getElementById('grade-btn');
+  if (btn) { btn.disabled = true; btn.textContent = LABELS.graded_label; }
+
+  if (window.MathJax && MathJax.typesetPromise) {
+    MathJax.typesetPromise().catch(function (err) {
+      console.error('MathJax typeset error:', err);
+    });
+  }
+}
+
+function roundScore(s) {
+  return Math.round(s * 10) / 10;
+}
+
+function gradeSingle(q, qid, card, badge, correctEl) {
+  var ansIdx = q.type === 'tf' ? tfAnswerIndex(q.answer) : choiceAnswerIndex(q.answer, q.options);
+  var radio = document.querySelector('input[name="' + qid + '"]:checked');
+  if (radio && parseInt(radio.value, 10) === ansIdx) {
+    card.classList.add('correct');
+    badge.className = 'badge badge-ok';
+    badge.textContent = LABELS.correct_label;
+    correctEl.innerHTML = '';
+    var ok = document.getElementById('opt-' + qid + '-' + ansIdx);
+    if (ok) ok.classList.add('correct-answer');
+    return q.points;
+  }
+  card.classList.add('wrong');
+  badge.className = 'badge badge-no';
+  badge.textContent = LABELS.wrong_label;
+  var ansText = q.type === 'choice'
+    ? String.fromCharCode(65 + ansIdx) + '. ' + (q.options ? q.options[ansIdx] : '')
+    : (ansIdx === 0 ? LABELS.true_label : LABELS.false_label);
+  correctEl.innerHTML = LABELS.answer_prefix + ansText;
+  if (radio) {
+    var wrongOpt = document.getElementById('opt-' + qid + '-' + radio.value);
+    if (wrongOpt) wrongOpt.classList.add('wrong-answer');
+  }
+  var corr = document.getElementById('opt-' + qid + '-' + ansIdx);
+  if (corr) corr.classList.add('correct-answer');
+  return 0;
+}
+
+function gradeMulti(q, qid, card, badge, correctEl) {
+  var want = multiAnswerSet(q.answer, q.options);
+  var wantKeys = Object.keys(want).map(Number);
+  var checked = document.querySelectorAll('input[name="' + qid + '"]:checked');
+  var picked = [];
+  for (var i = 0; i < checked.length; i++) picked.push(parseInt(checked[i].value, 10));
+
+  var anyWrong = false, hitCorrect = 0;
+  for (var p = 0; p < picked.length; p++) {
+    if (want[picked[p]]) hitCorrect++;
+    else anyWrong = true;
+  }
+
+  // reveal correct / wrong option markers
+  var mopts = q.options || [];
+  for (var j = 0; j < mopts.length; j++) {
+    var el = document.getElementById('opt-' + qid + '-' + j);
+    if (!el) continue;
+    if (want[j]) el.classList.add('correct-answer');
+    else if (picked.indexOf(j) !== -1) el.classList.add('wrong-answer');
+  }
+
+  var earned;
+  if (!anyWrong && hitCorrect === wantKeys.length && picked.length === wantKeys.length) {
+    earned = q.points;
+    card.classList.add('correct');
+    badge.className = 'badge badge-ok';
+    badge.textContent = LABELS.correct_label;
+    correctEl.innerHTML = '';
+  } else if (!anyWrong && hitCorrect > 0) {
+    // 少选不错选 -> partial credit
+    earned = roundScore(q.points * hitCorrect / wantKeys.length);
+    card.classList.add('partial');
+    badge.className = 'badge badge-partial';
+    badge.textContent = LABELS.partial_label;
+    correctEl.innerHTML = LABELS.answer_prefix + multiAnswerText(wantKeys, mopts);
+  } else {
+    earned = 0;
+    card.classList.add('wrong');
+    badge.className = 'badge badge-no';
+    badge.textContent = LABELS.wrong_label;
+    correctEl.innerHTML = LABELS.answer_prefix + multiAnswerText(wantKeys, mopts);
+  }
+  return earned;
+}
+
+function multiAnswerText(keys, options) {
+  return keys.sort(function (a, b) { return a - b; }).map(function (k) {
+    return String.fromCharCode(65 + k) + '. ' + (options ? options[k] : '');
+  }).join('  ');
+}
+
+// ─── Image paste support ─────────────────────────────────────────────
+
+function __epaPasteListeners(container) {
+  var tas = container.querySelectorAll('.q-textarea');
+  for (var i = 0; i < tas.length; i++) {
+    (function(ta) {
+      var qid = ta.id.replace('text-', '');
+      ta.addEventListener('paste', function(e) {
+        var items = e.clipboardData && e.clipboardData.items;
+        if (!items) return;
+        for (var j = 0; j < items.length; j++) {
+          if (items[j].type.indexOf('image') !== -1) {
+            e.preventDefault();
+            var file = items[j].getAsFile();
+            var reader = new FileReader();
+            reader.onload = (function(id, anchor) {
+              return function(ev) {
+                var dataUrl = ev.target.result;
+                if (!__epaImages[id]) __epaImages[id] = [];
+                __epaImages[id].push(dataUrl);
+
+                var wrap = document.createElement('div');
+                wrap.className = 'paste-img-wrap';
+                var img = document.createElement('img');
+                img.src = dataUrl;
+                var rm = document.createElement('button');
+                rm.className = 'paste-img-remove';
+                rm.title = '移除图片';
+                rm.textContent = '×';
+                rm.onclick = (function(url, w) {
+                  return function() {
+                    var idx = __epaImages[id].indexOf(url);
+                    if (idx !== -1) __epaImages[id].splice(idx, 1);
+                    w.parentNode.removeChild(w);
+                  };
+                })(dataUrl, wrap);
+                wrap.appendChild(img);
+                wrap.appendChild(rm);
+                anchor.parentNode.insertBefore(wrap, anchor.nextSibling);
+              };
+            })(qid, ta);
+            reader.readAsDataURL(file);
+          }
+        }
+      });
+    })(tas[i]);
+  }
+}
+
+// ─── Collect all user answers for export ─────────────────────────────
+
+function collectAnswers() {
+  var out = [];
+  for (var i = 0; i < Q.length; i++) {
+    var q = Q[i];
+    var qid = 'q' + i;
+    var userAnswer = null;
+
+    if (q.type === 'choice' || q.type === 'tf') {
+      var radio = document.querySelector('input[name="' + qid + '"]:checked');
+      userAnswer = radio ? parseInt(radio.value, 10) : null;
+    } else if (q.type === 'multi') {
+      var checked = document.querySelectorAll('input[name="' + qid + '"]:checked');
+      userAnswer = [];
+      for (var c = 0; c < checked.length; c++) {
+        userAnswer.push(parseInt(checked[c].value, 10));
+      }
+    } else if (q.type === 'fill') {
+      var nBlanks = fillBlankCount(q.question);
+      var blanks = fillBlankAnswers(q.answer, nBlanks);
+      userAnswer = [];
+      for (var b = 0; b < blanks.length; b++) {
+        var inp = document.getElementById('fill-' + qid + '-' + b);
+        userAnswer.push(inp ? inp.value : '');
+      }
+    } else {
+      var ta = document.getElementById('text-' + qid);
+      userAnswer = ta ? ta.value : '';
+    }
+
+    out.push({
+      index: i,
+      type: q.type,
+      question: q.question,
+      options: q.options || null,
+      correct_answer: q.answer,
+      user_answer: userAnswer,
+      points: q.points,
+      explanation: q.explanation || '',
+      kc_id: q.kc_id || '',
+      images: (__epaImages[qid] || []).slice()
+    });
+  }
+  return out;
+}
+
+// ─── Save answers for AI grading ─────────────────────────────────────
+
+function saveForGrading() {
+  var answers = collectAnswers();
+  var chapterTitle = (document.title || '章节').replace(/\s+/g, '_');
+  var nowStr = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+  var filename = chapterTitle + '_answers_' + nowStr + '.json';
+
+  var data = JSON.stringify({
+    chapter: document.title || '',
+    saved_at: new Date().toISOString(),
+    questions: answers
+  }, null, 2);
+
+  var blob = new Blob([data], { type: 'application/json' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+
+  var cmdEl = document.getElementById('epa-grade-cmd-text');
+  if (cmdEl) cmdEl.textContent = '/exampass grade "<下载目录>/' + filename + '"';
+  var modal = document.getElementById('epa-grade-modal');
+  if (modal) modal.classList.add('open');
+}
+
+function __epaCloseGradeModal() {
+  var modal = document.getElementById('epa-grade-modal');
+  if (modal) modal.classList.remove('open');
+}
+
+function __epaCopyGradeCmd() {
+  var cmdEl = document.getElementById('epa-grade-cmd-text');
+  if (!cmdEl) return;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(cmdEl.textContent);
+  } else {
+    var range = document.createRange();
+    range.selectNodeContents(cmdEl);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    document.execCommand('copy');
+    sel.removeAllRanges();
+  }
+  var btn = document.getElementById('epa-grade-copy-btn');
+  if (btn) { btn.textContent = '已复制'; setTimeout(function(){ btn.textContent = '复制命令'; }, 2000); }
+}
+
+function gradeFill(q, qid, card, badge, correctEl) {
+  var nBlanks = fillBlankCount(q.question);
+  var blanks = fillBlankAnswers(q.answer, nBlanks);
+  var n = blanks.length;
+  var hit = 0;
+  var displays = [];
+
+  for (var b = 0; b < n; b++) {
+    var inp = document.getElementById('fill-' + qid + '-' + b);
+    var accepted = blanks[b] || [''];
+    var user = inp ? normText(inp.value) : '';
+    var ok = false;
+    for (var a = 0; a < accepted.length; a++) {
+      if (accepted[a] !== '' && normText(accepted[a]) === user && user !== '') { ok = true; break; }
+    }
+    if (inp) inp.classList.add(ok ? 'fill-ok' : 'fill-no');
+    if (ok) hit++;
+    displays.push((n > 1 ? (b + 1) + '. ' : '') + accepted.filter(function (x) { return x !== ''; }).join(' / '));
+  }
+
+  var earned = roundScore(q.points * hit / n);
+  correctEl.innerHTML = LABELS.answer_prefix + displays.join('   ');
+
+  if (hit === n) {
+    card.classList.add('correct');
+    badge.className = 'badge badge-ok';
+    badge.textContent = LABELS.correct_label;
+  } else if (hit > 0) {
+    card.classList.add('partial');
+    badge.className = 'badge badge-partial';
+    badge.textContent = LABELS.partial_label;
+  } else {
+    card.classList.add('wrong');
+    badge.className = 'badge badge-no';
+    badge.textContent = LABELS.wrong_label;
+  }
+  return earned;
+}
+
+</script>
+<script>
+function __epaSwitch(tab) {
+  document.querySelectorAll('#epa-tabs .tab-btn').forEach(function(b){
+    b.classList.toggle('active', b.getAttribute('data-tab') === tab); });
+  document.querySelectorAll('.tab-panel').forEach(function(p){
+    p.classList.toggle('active', p.id === 'panel-' + tab); });
+  // The test panel is display:none on load, so build()'s MathJax typeset ran
+  // on hidden content. Re-run build() the first time the panel is visible so
+  // it renders + typesets at the real size. Guarded so answers aren't wiped.
+  if(tab === 'test' && !window.__epaTestBuilt){
+    window.__epaTestBuilt = true;
+    if(typeof build === 'function'){ try { build(); } catch(err){} }
+  } else if(tab === 'test' && window.MathJax && MathJax.typesetPromise){
+    var panel = document.getElementById('panel-test');
+    if(panel) MathJax.typesetPromise([panel]).catch(function(){});
+  }
+  if(window.__epaFitFormulas) setTimeout(window.__epaFitFormulas, 50);
+  window.scrollTo(0, 0);
+}
+document.addEventListener('click', function(e){
+  var btn = e.target.closest('#epa-tabs .tab-btn'); if(!btn) return;
+  __epaSwitch(btn.getAttribute('data-tab'));
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>第2章 数据分类分级与数据安全风险评估</title>
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\(', '\)']],
+    displayMath: [['$$', '$$'], ['\[', '\]']]
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"></script>
+<style>
+/* === ExamPass Shared Styles === */
+/* Paper-like warm background, clean typography, responsive */
+
+:root {
+  --paper: #fdf6e3;
+  --paper-dark: #f5ecd7;
+  --ink: #2c2c2c;
+  --ink-light: #555;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --divider: #d6c8a8;
+  --card-bg: #fef9ef;
+  --card-border: #e8dcc8;
+  --correct: #22c55e;
+  --correct-bg: #f0fdf4;
+  --wrong: #ef4444;
+  --wrong-bg: #fef2f2;
+  --tag-bg: #fef3c7;
+  --tag-text: #92400e;
+  --radius: 6px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: "Microsoft YaHei", "Noto Sans SC", "SimSun", sans-serif;
+  font-size: 12pt; line-height: 1.75; color: var(--ink);
+  max-width: 860px; margin: auto; padding: 24px 20px 60px;
+  background: var(--paper);
+}
+
+@media print {
+  body { font-size: 10.5pt; background: #fff; }
+  .no-print { display: none !important; }
+  h1, h2, h3 { page-break-after: avoid; }
+}
+
+/* ── Header ── */
+#exampass-header {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 6px 0; margin-bottom: 0;
+}
+.header-brand { font-size: 1.2em; font-weight: 700; color: #1a1a2e; letter-spacing: 0.3px; }
+.header-url  { font-size: 0.78em; color: #999; }
+.header-divider { border: none; border-top: 2px solid var(--divider); margin: 4px 0 20px 0; }
+
+/* ── Typography ── */
+h1 { font-size: 1.55em; text-align: center; border-bottom: 2px solid var(--divider); padding-bottom: 8px; margin-top: 0; }
+h2 { font-size: 1.25em; border-bottom: 1px solid var(--divider); padding-bottom: 4px; margin-top: 28px; }
+h3 { font-size: 1.08em; margin-top: 20px; color: var(--ink); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Tables ── */
+table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 0.95em; }
+td, th { border: 1px solid var(--card-border); padding: 5px 9px; text-align: left; }
+th { background: var(--paper-dark); font-weight: 700; }
+
+/* ── Knowledge point vs explanation ── */
+.kp { font-weight: 700; color: var(--ink); }           /* key point: bold dark */
+.exp { font-weight: 400; color: var(--ink-light); }    /* explanation: lighter */
+.exp em, .exp strong { color: var(--ink); }             /* emphasis inside explanation */
+
+/* ── Block elements ── */
+blockquote {
+  border-left: 3px solid #c0392b; background: #fef9ef;
+  padding: 6px 14px; margin: 10px 0; font-size: 0.95em;
+}
+/* Modern monospace stack — avoids the ugly Courier New fallback on Windows. */
+:root {
+  --mono: "Cascadia Code", "JetBrains Mono", "Fira Code", "Source Code Pro",
+          Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", monospace;
+}
+code {
+  font-family: var(--mono);
+  background: #eee8d8; color: #8a4b1e;
+  padding: 1px 5px; border-radius: 4px; font-size: 0.9em;
+}
+pre {
+  font-family: var(--mono);
+  background: #2d2a26; color: #ece6da;
+  padding: 14px 16px; border-radius: var(--radius);
+  overflow-x: auto; line-height: 1.6; font-size: 0.9em;
+  border: 1px solid #3d3934; tab-size: 2;
+}
+pre code {
+  background: none; color: inherit; padding: 0; font-size: 1em; border-radius: 0;
+}
+/* kp/exp spans inside <pre> must inherit the light code color, not their own dark color */
+pre .kp, pre .exp { color: inherit; }
+
+/* ── Long display formulas: scroll inside their column, never overflow ── */
+mjx-container[display="true"] {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* ── TOC ── */
+div.toc {
+  background: var(--card-bg); padding: 14px 18px;
+  border: 1px solid var(--card-border); border-radius: var(--radius); margin-bottom: 22px;
+}
+div.toc ul { padding-left: 18px; }
+div.toc li { margin: 3px 0; font-size: 0.95em; }
+
+/* ── Priority tags ── */
+.tag-must   { background: #fee2e2; color: #991b1b; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-key    { background: #fef3c7; color: #92400e; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-freq   { background: #dbeafe; color: #1e40af; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-info   { background: #f0fdf4; color: #166534; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+
+/* ── Checkpoint self-test ── */
+.checkpoint {
+  background: #eff6ff; border: 1px solid #bfdbfe; border-radius: var(--radius);
+  padding: 10px 16px; margin: 18px 0;
+  font-size: 0.95em;
+}
+.checkpoint::before {
+  content: '🧠 自测：';
+  font-weight: 700; color: #1e40af;
+}
+.checkpoint .cp-answer { margin-top: 10px; border-top: 1px dashed #bfdbfe; padding-top: 8px; }
+.checkpoint .cp-answer summary {
+  cursor: pointer; color: #1e40af; font-weight: 600; user-select: none;
+  list-style: none;
+}
+.checkpoint .cp-answer summary::before { content: '💡 '; }
+.checkpoint .cp-answer summary::-webkit-details-marker { display: none; }
+.checkpoint .cp-answer[open] summary { margin-bottom: 6px; }
+.checkpoint .cp-answer ol, .checkpoint .cp-answer p { font-weight: 400; color: var(--ink); }
+
+/* ── TL;DR summary ── */
+.tldr {
+  background: #fefce8; border-left: 3px solid #eab308;
+  padding: 8px 14px; margin: 10px 0;
+  font-weight: 600; font-size: 0.95em;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  body { max-width: 100%; padding: 12px 10px 40px; font-size: 11pt; }
+  h1 { font-size: 1.3em; }
+  h2 { font-size: 1.12em; }
+  table { font-size: 0.85em; }
+  td, th { padding: 4px 6px; }
+  pre { font-size: 0.85em; padding: 6px; }
+}
+@media (max-width: 400px) {
+  body { padding: 8px 6px 32px; font-size: 10.5pt; }
+}
+
+/* === Interactive Test Styles === */
+
+/* ── Score box ── */
+#score-box {
+  display: none; background: var(--paper-dark); color: var(--ink);
+  padding: 16px 20px; border-radius: var(--radius); margin: 14px 0;
+  text-align: center; border: 1px solid var(--card-border);
+}
+#score-box .score-num { font-size: 2.2em; font-weight: 700; }
+#score-box .score-label { font-size: 0.85em; color: var(--ink-light); }
+
+/* ── Question card ── */
+.q-card {
+  background: var(--card-bg); border: 1px solid var(--card-border);
+  border-radius: var(--radius); padding: 12px 14px; margin: 10px 0;
+  transition: all 0.15s;
+}
+.q-card.correct { border-left: 3px solid var(--correct); background: #f7fdf4; }
+.q-card.wrong   { border-left: 3px solid var(--wrong); background: #fef9f9; }
+
+.q-num  { font-weight: 700; font-size: 0.98em; margin-bottom: 4px; }
+.q-text { margin-bottom: 8px; font-size: 0.98em; }
+
+/* ── Options (compact) ── */
+.option {
+  display: block; padding: 4px 10px; margin: 3px 0;
+  border: 1px solid var(--card-border); border-radius: 4px;
+  cursor: pointer; transition: all 0.12s; font-size: 0.93em;
+  background: #fefcf5;
+}
+.option:hover            { background: #f0ede0; }
+.option input            { margin-right: 6px; }
+.option.selected         { border-color: var(--accent); background: #eff6ff; }
+.option.correct-answer   { border-color: var(--correct); background: var(--correct-bg); }
+.option.wrong-answer     { border-color: var(--wrong); background: var(--wrong-bg); }
+
+/* ── Textareas (compact) ── */
+.q-textarea {
+  width: 100%; min-height: 56px; border: 1px solid var(--card-border);
+  border-radius: 4px; padding: 6px 10px; font-family: inherit;
+  font-size: 0.93em; background: #fefcf5; resize: vertical;
+}
+.q-textarea:focus { outline: none; border-color: var(--accent); }
+.q-code {
+  font-family: "Consolas", "Monaco", "Courier New", monospace;
+  font-size: 0.88em; line-height: 1.5; background: #1e1e2e; color: #e0e0e0;
+  tab-size: 4; white-space: pre;
+}
+.q-code:focus { border-color: var(--accent); }
+
+/* ── Partial-credit badge ── */
+.badge-partial { background: #fef3c7; color: #92400e; }
+.q-card.partial { border-color: #f59e0b; }
+
+/* ── Result after grading ── */
+.result {
+  display: none; margin-top: 8px; padding: 8px 12px;
+  background: #fefcf5; border: 1px solid var(--card-border);
+  border-radius: 4px; font-size: 0.9em; line-height: 1.6;
+}
+.result .badge {
+  display: inline-block; padding: 1px 9px; border-radius: 3px;
+  font-weight: 700; font-size: 0.82em; margin-right: 6px;
+}
+.badge-ok  { background: var(--correct-bg); color: #166534; }
+.badge-no  { background: var(--wrong-bg); color: #991b1b; }
+.badge-ref { background: #dbeafe; color: #1e40af; }
+
+.result .explanation { margin-top: 4px; color: var(--ink); }
+.result .pitfall { color: #b45309; margin-top: 3px; font-size: 0.9em; }
+
+/* ── Grading button ── */
+.grading-bar { text-align: center; margin: 20px 0; }
+.grading-bar button {
+  font-size: 1em; padding: 8px 32px; background: var(--accent);
+  color: #fff; border: none; border-radius: var(--radius);
+  cursor: pointer; font-weight: 600; letter-spacing: 0.3px;
+}
+.grading-bar button:hover     { background: var(--accent-hover); }
+.grading-bar button:disabled  { background: #bbb; cursor: not-allowed; }
+
+/* ── Fill-in-blank inputs ── */
+.fill-input {
+  border: 1px solid var(--card-border); border-radius: 3px;
+  padding: 2px 8px; font-family: inherit; font-size: 0.95em;
+  background: #fefcf5; width: 140px; vertical-align: middle;
+  transition: border-color .12s;
+}
+.fill-input:focus { outline: none; border-color: var(--accent); }
+.fill-input.fill-ok { border-color: var(--correct); background: var(--correct-bg); }
+.fill-input.fill-no { border-color: var(--wrong); background: var(--wrong-bg); }
+/* stacked blanks (fill questions whose blank markers aren't in the text) */
+.fill-blank-row { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+.fill-blank-row .fill-input { flex: 1; min-width: 0; width: auto; }
+.fill-tag { font-weight: 600; font-size: 0.9em; color: var(--ink-light); white-space: nowrap; }
+
+/* ── Pasted image preview ── */
+.paste-img-wrap {
+  margin-top: 6px; position: relative; display: inline-block; max-width: 100%;
+}
+.paste-img-wrap img {
+  max-width: 100%; max-height: 240px; border-radius: 4px;
+  border: 1px solid var(--divider); display: block;
+}
+.paste-img-remove {
+  position: absolute; top: 3px; right: 3px; width: 20px; height: 20px;
+  background: rgba(0,0,0,0.55); color: #fff; border: none; border-radius: 50%;
+  cursor: pointer; font-size: 12px; line-height: 20px; text-align: center; padding: 0;
+}
+
+/* ── AI批改 save-for-grading button ── */
+.save-bar { text-align: center; margin: 10px 0 4px; }
+.save-bar button {
+  font-size: 0.95em; padding: 7px 22px; background: #7c5ccc;
+  color: #fff; border: none; border-radius: var(--radius);
+  cursor: pointer; font-weight: 600;
+}
+.save-bar button:hover { background: #6748b4; }
+
+/* ── Grade export modal ── */
+#epa-grade-modal {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.62);
+  z-index: 9998; align-items: center; justify-content: center;
+}
+#epa-grade-modal.open { display: flex; }
+.epa-grade-dialog {
+  background: #fff; border-radius: 10px; padding: 24px 28px; max-width: 560px;
+  width: 90vw; box-shadow: 0 8px 32px rgba(0,0,0,0.22);
+}
+.epa-grade-dialog h3 { margin: 0 0 10px; font-size: 1.1em; }
+.epa-grade-dialog p {
+  color: var(--ink-light); font-size: 0.93em; margin: 0 0 12px; line-height: 1.6;
+}
+.epa-grade-cmd {
+  background: #1e1e2e; color: #e0e0e0; border-radius: 6px; padding: 10px 14px;
+  font-family: "Consolas","Monaco","Courier New",monospace; font-size: 0.88em;
+  word-break: break-all; margin-bottom: 12px; user-select: all; white-space: pre-wrap;
+}
+.epa-grade-dialog-btns { display: flex; gap: 10px; justify-content: flex-end; }
+.epa-grade-dialog-btns button {
+  padding: 7px 18px; border-radius: 6px; border: none; cursor: pointer;
+  font-size: 0.93em; font-weight: 600;
+}
+.btn-copy { background: var(--accent); color: #fff; }
+.btn-copy:hover { background: var(--accent-hover); }
+.btn-close-modal { background: #e5e5e5; color: var(--ink); }
+.btn-close-modal:hover { background: #d5d5d5; }
+
+
+
+/* ── Combined page: top tab bar (清单 | 题目) ──
+   Sticky so 清单/测试 switching stays reachable after scrolling. This replaces
+   the old floating FAB, which was pinned bottom-right and permanently covered
+   (and click-blocked) the bottom-right slide card of the PPT 对照 rail. */
+#epa-tabs { position: sticky; top: 4px; z-index: 1000;
+  display: flex; gap: 0; justify-content: center; margin: 6px auto 22px;
+  max-width: 520px; border: 1px solid var(--divider); border-radius: 10px; overflow: hidden;
+  background: var(--paper); box-shadow: 0 2px 10px rgba(0,0,0,0.10); }
+#epa-tabs .tab-btn { flex: 1; padding: 10px 18px; cursor: pointer; border: none;
+  background: var(--paper-dark); color: var(--ink-light); font-size: 1.02em; font-weight: 600;
+  font-family: inherit; transition: background .15s, color .15s; }
+#epa-tabs .tab-btn + .tab-btn { border-left: 1px solid var(--divider); }
+#epa-tabs .tab-btn.active { background: var(--accent); color: #fff; }
+#epa-tabs .tab-btn:not(.active):hover { background: #efe7d3; color: var(--ink); }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+/* keep the test readable/centered even though the body is wide for the rail */
+#panel-test { max-width: 980px; margin: 0 auto; }
+/* When the tab bar is pinned at the top, drop the sticky slide rail below it so
+   the bar never covers the first slide card. `top` only affects the PINNED
+   position — initial layout still top-aligns the rail with the notes column. */
+.kn-rail { top: 60px; max-height: calc(100vh - 74px); }
+@media print { #epa-tabs { position: static; display: none; } .tab-panel { display: block !important; } }
+
+</style>
+</head>
+<body>
+
+<header id="exampass-header">
+  <div class="header-left"><span class="header-brand">ExamPass Assistant</span></div>
+  <div class="header-right"><span class="header-url">github.com/WUBING2023/ExamPass-Assistant</span></div>
+</header>
+<hr class="header-divider">
+
+<h1>第2章 数据分类分级与数据安全风险评估</h1><div id="epa-tabs" class="no-print"><button class="tab-btn active" data-tab="kn">📖 知识清单</button><button class="tab-btn" data-tab="test">📝 章节测试</button></div><div id="panel-kn" class="tab-panel active"><h1></h1>
+<div class="toc">
+<h2>目录</h2>
+<ul>
+<li><a href="#s86060145">一、数据分类分级保护制度 必考</a></li>
+  <li><a href="#s23434143">1.1 法条原文与三个层次 必考</a></li>
+  <li><a href="#s26177146">1.2 先分类：两个维度 重点</a></li>
+  <li><a href="#s17223059">1.3 后分级：两个依据、三个级别 必考</a></li>
+<li><a href="#s29530136">二、与分类分级配套的数据安全制度 重点</a></li>
+<li><a href="#s89621097">三、数据安全风险评估：三个环节 必考</a></li>
+  <li><a href="#s48085684">3.1 识别 重点</a></li>
+  <li><a href="#s66184015">3.2 分析：两个维度 必考</a></li>
+  <li><a href="#s47843483">3.3 评价：风险矩阵法 必考</a></li>
+<li><a href="#s49327500">四、重要数据处理者的特别义务 高频</a></li>
+<li><a href="#s61076232">五、三套「评估」不要混 必考</a></li>
+<li><a href="#s90218964">六、论述与简答的落点 高频</a></li>
+</ul>
+</div>
+<p class="backlink"><a href="00-目录.html">&larr; 返回目录</a></p>
+
+<h2 id="s86060145">一、数据分类分级保护制度 <span class="tag-must">必考</span></h2>
+<div class="tldr">《数据安全法》第21条：先分类，后分级。分类解决「这是谁的数据、哪个行业的数据」，分级解决「一旦出事有多严重」。分级三级：核心数据、重要数据、一般数据。</div>
+
+<h3 id="s23434143">1.1 法条原文与三个层次 <span class="tag-must">必考</span></h3>
+<p><span class="kp">第21条第1款：</span><span class="exp">国家建立数据分类分级保护制度，根据数据在经济社会发展中的重要程度，以及一旦遭到篡改、破坏、泄露或者非法获取、非法利用，对国家安全、公共利益或者个人、组织合法权益造成的危害程度，对数据实行分类分级保护。国家数据安全工作协调机制统筹协调有关部门制定重要数据目录，加强对重要数据的保护。</span></p>
+<p><span class="kp">第2款：</span><span class="exp">关系国家安全、国民经济命脉、重要民生、重大公共利益等数据属于<strong>国家核心数据</strong>，实行更加严格的管理制度。</span></p>
+<p><span class="kp">第3款：</span><span class="exp">各地区、各部门按照数据分类分级保护制度，确定本地区、本部门以及相关行业、领域的重要数据具体目录，对列入目录的数据进行重点保护。</span></p>
+
+<h3 id="s26177146">1.2 先分类：两个维度 <span class="tag-key">重点</span></h3>
+<p><span class="kp">按主体来源：</span><span class="exp">国家数据、企业数据、个人数据。</span></p>
+<p><span class="kp">按行业场景：</span><span class="exp">金融数据、医疗数据、工业数据、交通数据等，与行业主管部门的监管职责相对应（《数据安全法》第6条）。</span></p>
+
+<h3 id="s17223059">1.3 后分级：两个依据、三个级别 <span class="tag-must">必考</span></h3>
+<table>
+<tr><th>级别</th><th>认定要点</th><th>出境处理</th></tr>
+<tr><td>核心数据</td><td>关系国家安全、国民经济命脉、重要民生、重大公共利益</td><td>原则上不出境，实行更加严格的管理制度</td></tr>
+<tr><td>重要数据</td><td>一旦遭篡改、破坏、泄露，危害国家安全、公共利益</td><td>出境必须走安全评估（路径一），不论主体是否CIIO</td></tr>
+<tr><td>一般数据</td><td>未列入重要数据目录</td><td>看个人信息数量阈值与敏感与否</td></tr>
+</table>
+<p><span class="kp">两个分级依据：</span><span class="exp">① 数据在经济社会发展中的重要程度；② 一旦遭到篡改、破坏、泄露或者非法获取、非法利用后的危害程度。</span></p>
+<p><span class="kp">危害程度分档：</span><span class="exp">针对国家安全与政权运行、社会秩序与公共利益、组织利益、个人信息权益四个对象，分别评估危害为特别严重、严重、一般。例如泄露后危害公共健康与安全，属于第二层危害程度，对应重要数据。</span></p>
+<blockquote>易错：把「分类」和「分级」顺序颠倒，或把「核心数据／重要数据／一般数据」与网络安全等级保护的一级到五级混为一谈。分类分级是<strong>数据</strong>的分级，等级保护是<strong>网络</strong>的分级。</blockquote>
+<div class="checkpoint">某医院的患者诊疗记录，属于哪一级、依据是什么？<details class="cp-answer"><summary>参考答案</summary>先分类：属于医疗行业数据、个人数据；再分级：包含敏感个人信息（医疗健康），一旦泄露危害人格尊严与人身财产安全，通常列为重要数据，须重点保护；出境时属于重要数据，一律申报安全评估，同时作为敏感个人信息还须取得单独同意并事前做个人信息保护影响评估。</details></div>
+
+<h2 id="s29530136">二、与分类分级配套的数据安全制度 <span class="tag-key">重点</span></h2>
+<div class="tldr">风险评估与报告机制（22条）｜应急处置机制（23条）｜安全审查制度（24条）｜出口管制（25条）｜对等措施（26条）｜调取数据（35条）。</div>
+<p><span class="kp">第22条 风险评估与监测预警：</span><span class="exp">国家建立集中统一、高效权威的数据安全风险评估、报告、信息共享、监测预警机制，由国家数据安全工作协调机制统筹协调。</span></p>
+<p><span class="kp">第23条 应急处置：</span><span class="exp">发生数据安全事件，有关主管部门依法启动应急预案，采取处置措施，防止危害扩大，消除隐患，并及时向社会发布与公众有关的警示信息。</span></p>
+<p><span class="kp">第24条 安全审查：</span><span class="exp">对影响或者可能影响国家安全的数据处理活动进行国家安全审查，依法作出的安全审查决定为<strong>最终决定</strong>。</span></p>
+<p><span class="kp">第25条 出口管制：</span><span class="exp">对与维护国家安全和利益、履行国际义务相关的属于管制物项的数据，依法实施出口管制。</span></p>
+<p><span class="kp">第26条 对等措施：</span><span class="exp">任何国家或地区在数据及数据开发利用技术相关的投资、贸易方面对我国采取歧视性措施的，我国可以根据实际情况对该国家或地区对等采取措施。</span></p>
+
+<h2 id="s89621097">三、数据安全风险评估：三个环节 <span class="tag-must">必考</span></h2>
+<div class="tldr">识别 → 分析 → 评价。分析用风险矩阵法，以「发生可能性 × 严重程度」确定层级；评价结论为高／中／低。</div>
+
+<h3 id="s48085684">3.1 识别 <span class="tag-key">重点</span></h3>
+<p><span class="exp">识别影响风险的因素与风险要素：数据自身属性（种类、数量、敏感程度）、处理活动（收集、存储、使用、加工、传输、提供、公开）、处理环境（系统、人员、第三方）、已有安全措施。</span></p>
+
+<h3 id="s66184015">3.2 分析：两个维度 <span class="tag-must">必考</span></h3>
+<p><span class="kp">维度一：危害程度。</span><span class="exp">一旦发生数据安全事件，对国家安全、社会秩序与公共利益、组织合法权益、个人信息权益造成的损害大小。</span></p>
+<p><span class="kp">维度二：发生可能性。</span><span class="exp">风险实际转化为事件的概率。</span></p>
+<p><span class="exp">两个维度必须同时考虑：<strong>不可能发生的风险可以不优先治理</strong>。典型例子——彗星撞地球，危害极大但可能性极低，因此不作为优先风险项。这正是风险矩阵法的意义。</span></p>
+
+<h3 id="s47843483">3.3 评价：风险矩阵法 <span class="tag-must">必考</span></h3>
+<p><span class="exp">以「发生可能性 × 严重程度」构成矩阵，将结果划分<strong>高风险、中风险、低风险</strong>三档，据此确定治理优先级与处置措施。</span></p>
+<blockquote>易错：只答「评估风险大小」而不写「可能性 × 严重程度」这个二维结构，也漏写「高／中／低」三档结论。三环节与两维度是本题的采分骨架。</blockquote>
+<div class="checkpoint">某系统存在一个概率极低但一旦发生会造成特别严重后果的漏洞。按风险矩阵法应如何评价？<details class="cp-answer"><summary>参考答案</summary>风险等级由「发生可能性」与「严重程度」共同决定。可能性极低而严重程度极高时，综合结果通常落在中风险区间，应纳入监测与应急预案，但不必然列为最高优先级立即整改；若可能性同样较高，则升为高风险，须立即处置。</details></div>
+
+<h2 id="s49327500">四、重要数据处理者的特别义务 <span class="tag-freq">高频</span></h2>
+<p><span class="kp">第27条 全流程管理制度：</span><span class="exp">建立健全全流程数据安全管理制度，组织数据安全教育培训，采取技术措施和其他必要措施；利用互联网等信息网络开展数据处理活动，应当在网络安全等级保护制度的基础上履行上述义务。</span></p>
+<p><span class="kp">第27条第2款：</span><span class="exp">重要数据的处理者应当明确<strong>数据安全负责人和管理机构</strong>，落实数据安全保护责任。</span></p>
+<p><span class="kp">第30条 定期风险评估与报送：</span><span class="exp">重要数据的处理者应当按照规定对其数据处理活动<strong>定期开展风险评估</strong>，并向有关主管部门<strong>报送风险评估报告</strong>。报告内容包括处理的重要数据的种类、数量，开展数据处理活动的情况，面临的数据安全风险及其应对措施等。</span></p>
+<p><span class="kp">第29条 风险监测与事件报告：</span><span class="exp">发现数据安全缺陷、漏洞等风险时立即采取补救措施；发生数据安全事件时立即采取处置措施，按照规定及时告知用户并向有关主管部门报告。</span></p>
+<p><span class="kp">第45条 罚则：</span><span class="exp">不履行第27条、第29条、第30条义务的，责令改正、警告，可并处 5 万至 50 万元罚款；拒不改正或造成大量数据泄露等严重后果的，处 50 万至 200 万元罚款，并可责令暂停相关业务、停业整顿、吊销许可证或营业执照。</span></p>
+
+<h2 id="s61076232">五、三套「评估」不要混 <span class="tag-must">必考</span></h2>
+<table>
+<tr><th>制度</th><th>依据</th><th>适用对象</th><th>核心内容</th></tr>
+<tr><td>数据安全风险评估</td><td>《数据安全法》第22条、第30条</td><td>重要数据处理者（定期）</td><td>识别—分析—评价，风险矩阵法，向主管部门报送报告</td></tr>
+<tr><td>个人信息保护影响评估</td><td>《个人信息保护法》第55条、第56条</td><td>处理敏感个人信息、自动化决策、委托／提供／公开、向境外提供等情形（事前）</td><td>处理目的方式是否合法正当必要、对个人权益的影响与安全风险、保护措施是否合法有效；报告至少保存三年</td></tr>
+<tr><td>数据出境安全评估</td><td>《数据安全法》第31条、《网络安全法》第39条、《跨境规定》第7条</td><td>CIIO、重要数据、达量个人信息</td><td>申报—评估—批准，有效期3年</td></tr>
+</table>
+<blockquote>易错：题目出现「评估」二字先判断是哪一套：涉及重要数据定期报送的是数据安全风险评估；涉及敏感个人信息与出境事前自查的是个人信息保护影响评估；涉及出境审批的是数据出境安全评估。</blockquote>
+
+<h2 id="s90218964">六、论述与简答的落点 <span class="tag-freq">高频</span></h2>
+<p><span class="kp">分类分级的制度功能：</span><span class="exp">① 使安全义务与数据风险相匹配，避免「一刀切」；② 为出境管理提供判断基准（重要数据→安全评估）；③ 为执法与追责提供依据。</span></p>
+<p><span class="kp">仍待完善之处：</span><span class="exp">重要数据目录尚在分批制定，企业面临认定不确定性，故《跨境规定》第2条明确「未被告知或公开发布为重要数据的，不需作为重要数据申报」。</span></p></div><div id="panel-test" class="tab-panel"><h2 style="text-align:center">章节测试</h2>
+<p style="text-align:center;color:var(--ink-light);font-size:0.95em">基础必考 ｜ 选择题主战场 ｜ 满分 100 分，建议 20 分钟</p>
+
+<div id="score-box"><div class="score-num" id="score-num">0</div><div class="score-label">总分</div></div>
+<div id="questions-container"></div>
+<div class="grading-bar no-print"><button onclick="gradeAll()" id="grade-btn">提交批改</button></div>
+<div class="save-bar no-print"><button onclick="saveForGrading()">🤖 AI一键批改</button></div>
+<div id="epa-grade-modal"><div class="epa-grade-dialog"><h3>📋 AI批改任务已生成</h3><p>答案已下载为 JSON 文件（通常在<strong>下载</strong>文件夹）。将以下命令发送给 Claude Code EPA skill，AI 会自动批改并生成报告：</p><div class="epa-grade-cmd" id="epa-grade-cmd-text">/exampass grade "&lt;路径&gt;"</div><p style="font-size:0.85em;color:#999;margin:0 0 14px">将 &lt;路径&gt; 替换为刚下载的 JSON 文件的完整路径。</p><div class="epa-grade-dialog-btns"><button class="btn-copy" id="epa-grade-copy-btn" onclick="__epaCopyGradeCmd()">复制命令</button><button class="btn-close-modal" onclick="__epaCloseGradeModal()">关闭</button></div></div></div></div>
+
+
+<script>
+var Q = [{"type": "choice", "points": 4, "question": "《数据安全法》关于数据分类分级保护的规定位于（）", "options": ["第十九条", "第二十条", "第二十一条", "第二十二条"], "answer": 2, "explanation": "第21条：国家建立数据分类分级保护制度，依据数据在经济社会发展中的重要程度以及遭到侵害后的危害程度实行分类分级保护。", "pitfall": "21条是分类分级、22条是风险评估与监测预警机制，不要错位。"}, {"type": "choice", "points": 4, "question": "数据分类分级的基本顺序是（）", "options": ["先分级，后分类", "分类与分级同步进行，无先后", "只分级，不分类", "先分类，后分级"], "answer": 3, "explanation": "分类解决数据归属与行业属性，分级解决危害程度与保护强度，必须先分类后分级。", "pitfall": "「先分类后分级」是课堂强调的原话。"}, {"type": "choice", "points": 4, "question": "关系国家安全、国民经济命脉、重要民生、重大公共利益的数据，属于（）", "options": ["一般数据", "重要数据", "国家核心数据", "敏感数据"], "answer": 2, "explanation": "第21条第2款明确此类数据属于国家核心数据，实行更加严格的管理制度。", "pitfall": "核心数据不是「重要数据之上的一档普通称谓」，而是法定的独立类型。"}, {"type": "choice", "points": 4, "question": "数据分级时要考虑的两个依据是（）", "options": ["数据体量的大小与存储介质的类型", "数据的公开程度与访问人数", "数据的产生时间与更新频率", "数据在经济社会发展中的重要程度与一旦遭到侵害后的危害程度"], "answer": 3, "explanation": "第21条第1款规定两个依据即重要程度与危害程度。", "pitfall": "体量大小不是分级依据，敏感个人信息即使量少也可能属重要数据。"}, {"type": "choice", "points": 4, "question": "重要数据的处理者应当履行的特别义务是（）", "options": ["按照规定对其数据处理活动定期开展风险评估，并向有关主管部门报送风险评估报告", "每年向公安机关备案全部数据", "将全部数据存储在境内并禁止任何访问", "必须委托第三方机构进行年度审计"], "answer": 0, "explanation": "第30条。同时第27条第2款要求明确数据安全负责人和管理机构。", "pitfall": "是「定期评估＋报送报告」，不是备案或强制审计。"}, {"type": "choice", "points": 4, "question": "数据安全风险评估的三个环节依次是（）", "options": ["分析—识别—评价", "评价—分析—识别", "识别—分析—评价", "识别—评价—整改"], "answer": 2, "explanation": "先识别风险因素，再从危害程度与发生可能性两个维度分析，最后评价为高／中／低风险。", "pitfall": "漏掉「评价」环节是常见错误。"}, {"type": "choice", "points": 4, "question": "数据安全风险评估中「分析」环节的两个维度是（）", "options": ["数据种类与数据数量", "危害程度与发生可能性", "技术措施与管理措施", "内部风险与外部风险"], "answer": 1, "explanation": "风险＝发生可能性 × 严重程度。彗星撞地球危害极大但可能性极低，故不列为优先风险，正是两个维度共同作用的结果。", "pitfall": "只答「危害程度」一个维度不完整。"}, {"type": "choice", "points": 4, "question": "对影响或者可能影响国家安全的数据处理活动进行国家安全审查，依法作出的安全审查决定（）", "options": ["可以申请行政复议", "可以向人民法院提起诉讼", "由省级网信部门复核", "为最终决定"], "answer": 3, "explanation": "第24条第2款：依法作出的安全审查决定为最终决定。", "pitfall": "安全审查决定不可诉，这是与一般行政处罚的重要区别。"}, {"type": "choice", "points": 4, "question": "《个人信息保护法》规定的个人信息保护影响评估报告和处理情况记录，应当至少保存（）", "options": ["一年", "三年", "五年", "十年"], "answer": 1, "explanation": "第56条：影响评估报告和处理情况记录应当至少保存三年。", "pitfall": "与出境安全评估的3年有效期是两回事，虽然数字相同。"}, {"type": "choice", "points": 4, "question": "下列关于网络安全等级保护制度与数据分类分级保护制度关系的表述，正确的是（）", "options": ["等级保护是对网络的分级，分类分级是对数据的分级，二者对象不同", "二者是同一制度的不同叫法", "等级保护只适用于关基运营者，分类分级适用于所有企业", "分类分级是等级保护的下位概念"], "answer": 0, "explanation": "等级保护（《网络安全法》第23条）保护对象是网络，分一到五级；分类分级（《数据安全法》第21条）保护对象是数据，分核心／重要／一般三级。第27条要求利用网络开展数据处理活动应在等级保护基础上履行数据安全义务，二者叠加适用。", "pitfall": "对象不同、级别体系不同，不能混答。"}, {"type": "multi", "points": 5, "question": "数据分类可以采用的维度包括（）", "options": ["按主体来源分为国家数据、企业数据、个人数据", "按行业场景分为金融数据、医疗数据、工业数据等", "按危害程度分为核心数据、重要数据、一般数据", "按存储位置分为境内数据与境外数据"], "answer": [0, 1], "explanation": "分类的常用维度是主体来源与行业场景；核心／重要／一般是分级的结论，不是分类维度。", "pitfall": "「核心／重要／一般」属于分级，不是分类。"}, {"type": "multi", "points": 5, "question": "关于重要数据，下列表述正确的有（）", "options": ["国家数据安全工作协调机制统筹协调有关部门制定重要数据目录", "各地区、各部门应确定本地区、本部门以及相关行业、领域的重要数据具体目录", "重要数据的处理者应当明确数据安全负责人和管理机构", "重要数据一律不得出境，没有任何例外"], "answer": [0, 1, 2], "explanation": "第21条、第27条。重要数据并非绝对禁止出境，而是必须申报数据出境安全评估（《跨境规定》第7条）。", "pitfall": "「一律不得出境」是核心数据的处理方式，重要数据是「评估后可出境」。"}, {"type": "multi", "points": 5, "question": "《数据安全法》确立的数据安全制度包括（）", "options": ["数据分类分级保护制度", "数据安全风险评估、报告、信息共享、监测预警机制", "数据安全应急处置机制", "数据安全审查制度"], "answer": [0, 1, 2, 3], "explanation": "分别对应第21条、第22条、第23条、第24条；此外还有第25条出口管制与第26条对等措施。", "pitfall": "四项全对，容易漏选「应急处置」。"}, {"type": "multi", "points": 5, "question": "对重要数据处理者的风险评估报告，内容应当包括（）", "options": ["处理的重要数据的种类、数量", "开展数据处理活动的情况", "面临的数据安全风险及其应对措施", "企业上一年度的营业收入与利润"], "answer": [0, 1, 2], "explanation": "第30条第2款明确报告三项内容，与经营财务数据无关。", "pitfall": "把商业财务信息塞进评估报告是常见误答。"}, {"type": "tf", "points": 2, "question": "数据分级只需考虑数据一旦泄露后的危害程度，不需要考虑数据在经济社会发展中的重要程度。", "answer": false, "explanation": "错。第21条明确两个依据：重要程度与危害程度，二者并用。", "pitfall": "两个依据缺一不可。"}, {"type": "tf", "points": 2, "question": "数据安全风险评估中，发生可能性极低但危害极大的风险，可以不作为优先治理对象。", "answer": true, "explanation": "对。风险等级由可能性与严重程度共同决定，彗星撞地球式的极低概率风险不列为优先事项，这正是风险矩阵法的功能。", "pitfall": "不是「危害大就一定排第一」。"}, {"type": "tf", "points": 2, "question": "重要数据的处理者应当明确数据安全负责人和管理机构，落实数据安全保护责任。", "answer": true, "explanation": "对。第27条第2款的明确要求。", "pitfall": "这是重要数据处理者的「加码」义务。"}, {"type": "tf", "points": 2, "question": "依法作出的数据安全审查决定，当事人可以依法申请行政复议或者提起行政诉讼。", "answer": false, "explanation": "错。第24条第2款规定依法作出的安全审查决定为最终决定。", "pitfall": "最终决定不可诉。"}, {"type": "tf", "points": 2, "question": "核心数据原则上不出境，实行比重要数据更加严格的管理制度。", "answer": true, "explanation": "对。第21条第2款要求对核心数据实行更加严格的管理制度；在出境管理上核心数据原则上不予出境。", "pitfall": "核心数据与重要数据的管理强度不同。"}, {"type": "fill", "points": 2, "question": "国家建立数据分类分级保护制度，根据数据在经济社会发展中的重要程度以及一旦遭到侵害后的____程度，对数据实行分类分级保护。", "answer": ["危害"], "explanation": "第21条第1款。"}, {"type": "fill", "points": 2, "question": "关系国家安全、国民经济命脉、重要民生、重大公共利益等数据属于国家____数据。", "answer": ["核心"], "explanation": "第21条第2款。"}, {"type": "fill", "points": 2, "question": "数据安全风险评估的分析环节从危害程度和发生____两个维度展开。", "answer": ["可能性"], "explanation": "风险＝发生可能性 × 严重程度，评价结论分为高／中／低三档。"}, {"type": "fill", "points": 2, "question": "重要数据的处理者应当按照规定对其数据处理活动定期开展风险评估，并向有关主管部门____风险评估报告。", "answer": ["报送"], "explanation": "第30条。报告内容包括重要数据的种类、数量、处理活动情况和风险应对措施。"}, {"type": "fill", "points": 2, "question": "《个人信息保护法》要求个人信息保护影响评估报告和处理情况记录至少保存____年。", "answer": ["3", "三"], "explanation": "第56条第2款。"}, {"type": "short", "points": 5, "question": "简述数据分类分级的含义、依据与级别划分。", "answer": "参考答案：分类分级是《数据安全法》第21条确立的基础制度，先分类后分级。分类可按主体来源（国家数据、企业数据、个人数据）与行业场景（金融、医疗、工业等）进行；分级依据两个要素：数据在经济社会发展中的重要程度，以及一旦遭到篡改、破坏、泄露或者非法获取、非法利用，对国家安全、公共利益或者个人、组织合法权益造成的危害程度。级别分为核心数据、重要数据、一般数据三级，核心数据实行更加严格的管理制度，重要数据由各地区各部门制定具体目录重点保护。", "explanation": "答题要写出「先分类后分级＋两个依据＋三个级别＋重要数据目录」。", "pitfall": "漏答「重要数据目录」这一落地机制。"}, {"type": "short", "points": 5, "question": "简述数据安全风险评估的三个环节与所采用的方法。", "answer": "参考答案：三个环节为识别、分析、评价。识别环节识别风险影响因素与风险要素，包括数据属性、处理活动、处理环境与已有措施；分析环节从危害程度与发生可能性两个维度展开；评价环节采用风险矩阵法，以「发生可能性 × 严重程度」构成层级，将风险判定为高风险、中风险、低风险三档，据此确定治理优先级。对发生可能性极低的风险可不作为优先治理对象。", "explanation": "三环节＋两维度＋风险矩阵法＋三档结论是四个采分点。", "pitfall": "只写三个环节名称而不写方法，得分有限。"}, {"type": "essay", "points": 10, "question": "论述数据分类分级保护制度在数据法体系中的地位与功能，并说明它与网络安全等级保护制度、数据安全风险评估制度的关系。", "answer": "参考答案要点：（1）规范依据：《数据安全法》第21条，国家建立数据分类分级保护制度；第2款规定国家核心数据实行更加严格的管理制度；第3款要求各地区各部门制定重要数据具体目录。（2）制度内容：先分类后分级；分类按主体来源与行业场景；分级按重要程度与危害程度，分为核心数据、重要数据、一般数据；危害程度针对国家安全与政权运行、社会秩序与公共利益、组织利益、个人信息权益分层评估。（3）体系地位：分类分级是数据安全制度的「元制度」——第22条风险评估与监测预警、第23条应急处置、第24条安全审查、第25条出口管制，以及《促进和规范数据跨境流动规定》的出境路径选择，都以数据级别为判断起点。（4）与等级保护的关系：《网络安全法》第23条的等级保护对象是网络，分一至五级；分类分级对象是数据，分三级；第27条要求利用网络开展数据处理活动在等级保护基础上履行数据安全义务，二者对象不同、叠加适用。（5）与风险评估的关系：分类分级的结论是风险评估的输入——级别越高，风险后果越严重，评估结论越高，治理措施越严；第30条对重要数据处理者提出定期评估并报送报告的加码义务。（6）完善方向：重要数据目录分批制定，企业面临认定不确定性，故《跨境规定》第2条明确未被告知或公开发布为重要数据的不需作为重要数据申报出境评估，以降低合规成本。", "explanation": "论述须写出「元制度地位＋与等级保护的区别＋与风险评估的衔接＋完善方向」四块。", "pitfall": "只答分类分级的定义而不答其体系地位与制度衔接，得分不超过一半。"}];
+var LABELS = {"page_title": "章节测试", "section": {"choice": "一、选择题", "multi": "二、多选题", "tf": "三、判断题", "fill": "四、填空题", "short": "五、简答题", "calc": "六、计算题", "code": "七、代码题", "essay": "八、问答题", "comprehensive": "九、综合题"}, "section_order": ["choice", "multi", "tf", "fill", "short", "calc", "code", "essay", "comprehensive"], "points_suffix": "分", "true_label": "正确", "false_label": "错误", "placeholder": "在此作答...", "code_placeholder": "在此编写代码...", "pitfall_prefix": "易错提醒：", "correct_label": "正确", "wrong_label": "错误", "partial_label": "部分正确", "answer_prefix": "正确答案：", "reference_label": "参考答案", "graded_label": "已批改", "grade_button": "提交批改", "score_label": "总分", "duration_prefix": "满分 100 分 | 建议 ", "duration_suffix": " 分钟 | 选择答案后点击提交批改"};
+var __epaImages = {}; // { qid: [dataUrl, ...] } — pasted images per answer field
+
+// ─── Answer normalization (robust to how the JSON was authored) ──────
+// tf / choice answers may arrive as int index, boolean, letter ("A"),
+// or label string ("正确"/"错误"/"对"/"错"). All are coerced to an
+// option index so grading never silently fails on a type mismatch.
+
+function tfAnswerIndex(ans) {
+  // option 0 = true_label (正确), option 1 = false_label (错误)
+  // boolean: true → 正确(0), false → 错误(1)
+  if (typeof ans === 'boolean') return ans ? 0 : 1;
+  // number: treat as boolean (0=false→错误(1), non-zero=true→正确(0))
+  if (typeof ans === 'number') return ans ? 0 : 1;
+  var s = ('' + ans).trim().toLowerCase();
+  var truthy = ['t', 'true', '正确', '对', '是', 'yes', 'y', '√', '✓'];
+  var falsy  = ['f', 'false', '错误', '错', '否', 'no', 'n', '×', 'x'];
+  if (truthy.indexOf(s) !== -1) return 0;
+  if (falsy.indexOf(s) !== -1) return 1;
+  return ans ? 0 : 1;
+}
+
+function choiceAnswerIndex(ans, options) {
+  if (typeof ans === 'number') return ans;
+  var s = ('' + ans).trim();
+  if (/^[A-Za-z]$/.test(s)) return s.toUpperCase().charCodeAt(0) - 65;
+  if (/^\d+$/.test(s)) return parseInt(s, 10);
+  if (options) {
+    for (var i = 0; i < options.length; i++) {
+      if (('' + options[i]).trim() === s) return i;
+    }
+  }
+  return parseInt(s, 10);
+}
+
+function multiAnswerSet(ans, options) {
+  var arr = Array.isArray(ans) ? ans : [ans];
+  var set = {};
+  for (var i = 0; i < arr.length; i++) {
+    set[choiceAnswerIndex(arr[i], options)] = true;
+  }
+  return set;
+}
+
+// Normalize free text for fill-in-the-blank comparison: trim, lowercase,
+// drop surrounding whitespace and common punctuation, unify full/half width.
+function normText(s) {
+  s = ('' + s).trim().toLowerCase();
+  s = s.replace(/[\s　]+/g, '');
+  s = s.replace(/[.,;:!?。，、；：！？“”"'（）()【】\[\]<>《》]/g, '');
+  // full-width ASCII -> half-width
+  s = s.replace(/[！-～]/g, function (c) {
+    return String.fromCharCode(c.charCodeAt(0) - 0xfee0);
+  });
+  return s;
+}
+
+// How many blanks does a fill question have? Count underscore / ＿ runs.
+function fillBlankCount(question) {
+  var m = ('' + question).match(/(_{2,}|＿+)/g);
+  return m ? m.length : 0;
+}
+
+// Coerce a fill `answer` into an array (one entry per blank) of accepted
+// answer lists. Handles: string, [synonyms], [[blank1 syns],[blank2 syns]].
+function fillBlankAnswers(ans, nBlanks) {
+  if (nBlanks < 1) nBlanks = 1;
+  if (!Array.isArray(ans)) return padBlanks([[ans]], nBlanks);
+  if (ans.length && Array.isArray(ans[0])) return padBlanks(ans, nBlanks);
+  // flat array of strings
+  if (nBlanks === 1) return [ans];                 // synonyms for one blank
+  if (ans.length === nBlanks) {                    // one answer per blank
+    return ans.map(function (a) { return [a]; });
+  }
+  return padBlanks([ans], nBlanks);                // ambiguous -> all on blank 1
+}
+
+function padBlanks(arr, n) {
+  var out = arr.slice(0, n);
+  while (out.length < n) out.push(['']);
+  return out;
+}
+
+// ─── Build ───────────────────────────────────────────────────────────
+
+function build() {
+  var container = document.getElementById('questions-container');
+  if (!container) { console.error('ExamPass: questions-container not found'); return; }
+
+  // Stable-sort questions by section order so headings group correctly
+  // regardless of input order.
+  var order = LABELS.section_order || [];
+  Q.forEach(function (q, i) { q._i = i; });
+  Q.sort(function (a, b) {
+    var oa = order.indexOf(a.type); if (oa === -1) oa = 99;
+    var ob = order.indexOf(b.type); if (ob === -1) ob = 99;
+    return oa - ob || a._i - b._i;
+  });
+
+  var h = '';
+  var sec = '';
+  var titles = LABELS.section;
+
+  for (var i = 0; i < Q.length; i++) {
+    var q = Q[i];
+    if (q.type !== sec) {
+      sec = q.type;
+      if (titles[q.type]) h += '<h3>' + titles[q.type] + '</h3>';
+    }
+
+    var qid = 'q' + i;
+    h += '<div class="q-card" id="card-' + qid + '">';
+    h += '<div class="q-num">' + (i + 1) + '. (' + q.points + ' ' + LABELS.points_suffix + ')</div>';
+
+    if (q.type === 'fill') {
+      h += '<div class="q-text">' + renderFill(q, qid) + '</div>';
+    } else {
+      h += '<div class="q-text">' + q.question + '</div>';
+    }
+
+    if (q.type === 'choice') {
+      var opts = q.options || [];
+      for (var j = 0; j < opts.length; j++) {
+        h += '<label class="option" id="opt-' + qid + '-' + j + '" onclick="sel(\'' + qid + '\',' + j + ')">';
+        h += '<input type="radio" name="' + qid + '" value="' + j + '">' + String.fromCharCode(65 + j) + '. ' + opts[j] + '</label>';
+      }
+    } else if (q.type === 'multi') {
+      var mopts = q.options || [];
+      for (var k = 0; k < mopts.length; k++) {
+        h += '<label class="option" id="opt-' + qid + '-' + k + '" onclick="toggle(\'' + qid + '\',' + k + ')">';
+        h += '<input type="checkbox" name="' + qid + '" value="' + k + '">' + String.fromCharCode(65 + k) + '. ' + mopts[k] + '</label>';
+      }
+    } else if (q.type === 'tf') {
+      h += '<label class="option" id="opt-' + qid + '-0" onclick="sel(\'' + qid + '\',0)">';
+      h += '<input type="radio" name="' + qid + '" value="0">' + LABELS.true_label + '</label>';
+      h += '<label class="option" id="opt-' + qid + '-1" onclick="sel(\'' + qid + '\',1)">';
+      h += '<input type="radio" name="' + qid + '" value="1">' + LABELS.false_label + '</label>';
+    } else if (q.type === 'fill') {
+      // inputs already rendered inline inside q-text
+    } else if (q.type === 'code') {
+      h += '<textarea class="q-textarea q-code" id="text-' + qid + '" placeholder="' + (LABELS.code_placeholder || LABELS.placeholder) + '" rows="8" spellcheck="false"></textarea>';
+    } else {
+      h += '<textarea class="q-textarea" id="text-' + qid + '" placeholder="' + LABELS.placeholder + '" rows="3"></textarea>';
+    }
+
+    h += '<div class="result" id="result-' + qid + '">';
+    h += '<span class="badge" id="badge-' + qid + '"></span><span id="correct-' + qid + '"></span>';
+    h += '<div class="explanation">' + (q.explanation || '') + '</div>';
+    if (q.pitfall) {
+      h += '<div class="pitfall">' + LABELS.pitfall_prefix + q.pitfall + '</div>';
+    }
+    h += '</div></div>';
+  }
+
+  container.innerHTML = h;
+  __epaPasteListeners(container);
+
+  if (window.MathJax && MathJax.typesetPromise) {
+    MathJax.typesetPromise([container]).catch(function (err) {
+      console.error('MathJax typeset error:', err);
+    });
+  }
+}
+
+// Render fill question text with inline <input> boxes replacing blanks.
+function renderFill(q, qid) {
+  var nBlanks = fillBlankCount(q.question);
+  var k = 0;
+  var html = ('' + q.question).replace(/(_{2,}|＿+)/g, function () {
+    var inp = '<input type="text" class="fill-input" id="fill-' + qid + '-' + k + '" autocomplete="off" spellcheck="false">';
+    k++;
+    return inp;
+  });
+  if (k === 0) {
+    // No markers in text -> append boxes based on answer shape, one per line
+    var n = fillBlankAnswers(q.answer, 1).length;
+    var ans = q.answer;
+    if (Array.isArray(ans)) n = Array.isArray(ans[0]) ? ans.length : (ans.length || 1);
+    if (n < 1) n = 1;
+    html += '<div>';
+    for (var b = 0; b < n; b++) {
+      html += '<div class="fill-blank-row">';
+      if (n > 1) html += '<span class="fill-tag">' + (b + 1) + '.</span>';
+      html += '<input type="text" class="fill-input" id="fill-' + qid + '-' + b + '" autocomplete="off" spellcheck="false">';
+      html += '</div>';
+    }
+    html += '</div>';
+  }
+  return html;
+}
+
+document.addEventListener('DOMContentLoaded', build);
+if (document.readyState === 'interactive' || document.readyState === 'complete') {
+  build();
+}
+
+// ─── Selection handlers ──────────────────────────────────────────────
+
+function sel(qid, idx) {
+  var prefix = 'opt-' + qid + '-';
+  var all = document.querySelectorAll('[id^="' + prefix + '"]');
+  for (var i = 0; i < all.length; i++) all[i].classList.remove('selected');
+  var target = document.getElementById('opt-' + qid + '-' + idx);
+  if (target) target.classList.add('selected');
+  var radio = document.querySelector('input[name="' + qid + '"][value="' + idx + '"]');
+  if (radio) radio.checked = true;
+}
+
+function toggle(qid, idx) {
+  var box = document.querySelector('input[name="' + qid + '"][value="' + idx + '"]');
+  var label = document.getElementById('opt-' + qid + '-' + idx);
+  if (!box) return;
+  box.checked = !box.checked;
+  if (label) label.classList.toggle('selected', box.checked);
+}
+
+// ─── Grading ─────────────────────────────────────────────────────────
+
+function gradeAll() {
+  var score = 0;
+  for (var i = 0; i < Q.length; i++) {
+    var q = Q[i];
+    var qid = 'q' + i;
+    var card = document.getElementById('card-' + qid);
+    var result = document.getElementById('result-' + qid);
+    var badge = document.getElementById('badge-' + qid);
+    var correctEl = document.getElementById('correct-' + qid);
+    if (!card || !result) continue;
+
+    result.style.display = 'block';
+
+    if (q.type === 'choice' || q.type === 'tf') {
+      score += gradeSingle(q, qid, card, badge, correctEl);
+    } else if (q.type === 'multi') {
+      score += gradeMulti(q, qid, card, badge, correctEl);
+    } else if (q.type === 'fill') {
+      score += gradeFill(q, qid, card, badge, correctEl);
+    } else {
+      card.classList.add('correct');
+      badge.className = 'badge badge-ref';
+      badge.textContent = LABELS.reference_label;
+    }
+  }
+
+  var sb = document.getElementById('score-box');
+  if (sb) {
+    sb.style.display = 'block';
+    document.getElementById('score-num').textContent = roundScore(score);
+    sb.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  var opts = document.querySelectorAll('.option');
+  for (var a = 0; a < opts.length; a++) opts[a].style.pointerEvents = 'none';
+  var tas = document.querySelectorAll('.q-textarea');
+  for (var b = 0; b < tas.length; b++) tas[b].disabled = true;
+  var fis = document.querySelectorAll('.fill-input');
+  for (var c = 0; c < fis.length; c++) fis[c].disabled = true;
+
+  var btn = document.getElementById('grade-btn');
+  if (btn) { btn.disabled = true; btn.textContent = LABELS.graded_label; }
+
+  if (window.MathJax && MathJax.typesetPromise) {
+    MathJax.typesetPromise().catch(function (err) {
+      console.error('MathJax typeset error:', err);
+    });
+  }
+}
+
+function roundScore(s) {
+  return Math.round(s * 10) / 10;
+}
+
+function gradeSingle(q, qid, card, badge, correctEl) {
+  var ansIdx = q.type === 'tf' ? tfAnswerIndex(q.answer) : choiceAnswerIndex(q.answer, q.options);
+  var radio = document.querySelector('input[name="' + qid + '"]:checked');
+  if (radio && parseInt(radio.value, 10) === ansIdx) {
+    card.classList.add('correct');
+    badge.className = 'badge badge-ok';
+    badge.textContent = LABELS.correct_label;
+    correctEl.innerHTML = '';
+    var ok = document.getElementById('opt-' + qid + '-' + ansIdx);
+    if (ok) ok.classList.add('correct-answer');
+    return q.points;
+  }
+  card.classList.add('wrong');
+  badge.className = 'badge badge-no';
+  badge.textContent = LABELS.wrong_label;
+  var ansText = q.type === 'choice'
+    ? String.fromCharCode(65 + ansIdx) + '. ' + (q.options ? q.options[ansIdx] : '')
+    : (ansIdx === 0 ? LABELS.true_label : LABELS.false_label);
+  correctEl.innerHTML = LABELS.answer_prefix + ansText;
+  if (radio) {
+    var wrongOpt = document.getElementById('opt-' + qid + '-' + radio.value);
+    if (wrongOpt) wrongOpt.classList.add('wrong-answer');
+  }
+  var corr = document.getElementById('opt-' + qid + '-' + ansIdx);
+  if (corr) corr.classList.add('correct-answer');
+  return 0;
+}
+
+function gradeMulti(q, qid, card, badge, correctEl) {
+  var want = multiAnswerSet(q.answer, q.options);
+  var wantKeys = Object.keys(want).map(Number);
+  var checked = document.querySelectorAll('input[name="' + qid + '"]:checked');
+  var picked = [];
+  for (var i = 0; i < checked.length; i++) picked.push(parseInt(checked[i].value, 10));
+
+  var anyWrong = false, hitCorrect = 0;
+  for (var p = 0; p < picked.length; p++) {
+    if (want[picked[p]]) hitCorrect++;
+    else anyWrong = true;
+  }
+
+  // reveal correct / wrong option markers
+  var mopts = q.options || [];
+  for (var j = 0; j < mopts.length; j++) {
+    var el = document.getElementById('opt-' + qid + '-' + j);
+    if (!el) continue;
+    if (want[j]) el.classList.add('correct-answer');
+    else if (picked.indexOf(j) !== -1) el.classList.add('wrong-answer');
+  }
+
+  var earned;
+  if (!anyWrong && hitCorrect === wantKeys.length && picked.length === wantKeys.length) {
+    earned = q.points;
+    card.classList.add('correct');
+    badge.className = 'badge badge-ok';
+    badge.textContent = LABELS.correct_label;
+    correctEl.innerHTML = '';
+  } else if (!anyWrong && hitCorrect > 0) {
+    // 少选不错选 -> partial credit
+    earned = roundScore(q.points * hitCorrect / wantKeys.length);
+    card.classList.add('partial');
+    badge.className = 'badge badge-partial';
+    badge.textContent = LABELS.partial_label;
+    correctEl.innerHTML = LABELS.answer_prefix + multiAnswerText(wantKeys, mopts);
+  } else {
+    earned = 0;
+    card.classList.add('wrong');
+    badge.className = 'badge badge-no';
+    badge.textContent = LABELS.wrong_label;
+    correctEl.innerHTML = LABELS.answer_prefix + multiAnswerText(wantKeys, mopts);
+  }
+  return earned;
+}
+
+function multiAnswerText(keys, options) {
+  return keys.sort(function (a, b) { return a - b; }).map(function (k) {
+    return String.fromCharCode(65 + k) + '. ' + (options ? options[k] : '');
+  }).join('  ');
+}
+
+// ─── Image paste support ─────────────────────────────────────────────
+
+function __epaPasteListeners(container) {
+  var tas = container.querySelectorAll('.q-textarea');
+  for (var i = 0; i < tas.length; i++) {
+    (function(ta) {
+      var qid = ta.id.replace('text-', '');
+      ta.addEventListener('paste', function(e) {
+        var items = e.clipboardData && e.clipboardData.items;
+        if (!items) return;
+        for (var j = 0; j < items.length; j++) {
+          if (items[j].type.indexOf('image') !== -1) {
+            e.preventDefault();
+            var file = items[j].getAsFile();
+            var reader = new FileReader();
+            reader.onload = (function(id, anchor) {
+              return function(ev) {
+                var dataUrl = ev.target.result;
+                if (!__epaImages[id]) __epaImages[id] = [];
+                __epaImages[id].push(dataUrl);
+
+                var wrap = document.createElement('div');
+                wrap.className = 'paste-img-wrap';
+                var img = document.createElement('img');
+                img.src = dataUrl;
+                var rm = document.createElement('button');
+                rm.className = 'paste-img-remove';
+                rm.title = '移除图片';
+                rm.textContent = '×';
+                rm.onclick = (function(url, w) {
+                  return function() {
+                    var idx = __epaImages[id].indexOf(url);
+                    if (idx !== -1) __epaImages[id].splice(idx, 1);
+                    w.parentNode.removeChild(w);
+                  };
+                })(dataUrl, wrap);
+                wrap.appendChild(img);
+                wrap.appendChild(rm);
+                anchor.parentNode.insertBefore(wrap, anchor.nextSibling);
+              };
+            })(qid, ta);
+            reader.readAsDataURL(file);
+          }
+        }
+      });
+    })(tas[i]);
+  }
+}
+
+// ─── Collect all user answers for export ─────────────────────────────
+
+function collectAnswers() {
+  var out = [];
+  for (var i = 0; i < Q.length; i++) {
+    var q = Q[i];
+    var qid = 'q' + i;
+    var userAnswer = null;
+
+    if (q.type === 'choice' || q.type === 'tf') {
+      var radio = document.querySelector('input[name="' + qid + '"]:checked');
+      userAnswer = radio ? parseInt(radio.value, 10) : null;
+    } else if (q.type === 'multi') {
+      var checked = document.querySelectorAll('input[name="' + qid + '"]:checked');
+      userAnswer = [];
+      for (var c = 0; c < checked.length; c++) {
+        userAnswer.push(parseInt(checked[c].value, 10));
+      }
+    } else if (q.type === 'fill') {
+      var nBlanks = fillBlankCount(q.question);
+      var blanks = fillBlankAnswers(q.answer, nBlanks);
+      userAnswer = [];
+      for (var b = 0; b < blanks.length; b++) {
+        var inp = document.getElementById('fill-' + qid + '-' + b);
+        userAnswer.push(inp ? inp.value : '');
+      }
+    } else {
+      var ta = document.getElementById('text-' + qid);
+      userAnswer = ta ? ta.value : '';
+    }
+
+    out.push({
+      index: i,
+      type: q.type,
+      question: q.question,
+      options: q.options || null,
+      correct_answer: q.answer,
+      user_answer: userAnswer,
+      points: q.points,
+      explanation: q.explanation || '',
+      kc_id: q.kc_id || '',
+      images: (__epaImages[qid] || []).slice()
+    });
+  }
+  return out;
+}
+
+// ─── Save answers for AI grading ─────────────────────────────────────
+
+function saveForGrading() {
+  var answers = collectAnswers();
+  var chapterTitle = (document.title || '章节').replace(/\s+/g, '_');
+  var nowStr = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+  var filename = chapterTitle + '_answers_' + nowStr + '.json';
+
+  var data = JSON.stringify({
+    chapter: document.title || '',
+    saved_at: new Date().toISOString(),
+    questions: answers
+  }, null, 2);
+
+  var blob = new Blob([data], { type: 'application/json' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+
+  var cmdEl = document.getElementById('epa-grade-cmd-text');
+  if (cmdEl) cmdEl.textContent = '/exampass grade "<下载目录>/' + filename + '"';
+  var modal = document.getElementById('epa-grade-modal');
+  if (modal) modal.classList.add('open');
+}
+
+function __epaCloseGradeModal() {
+  var modal = document.getElementById('epa-grade-modal');
+  if (modal) modal.classList.remove('open');
+}
+
+function __epaCopyGradeCmd() {
+  var cmdEl = document.getElementById('epa-grade-cmd-text');
+  if (!cmdEl) return;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(cmdEl.textContent);
+  } else {
+    var range = document.createRange();
+    range.selectNodeContents(cmdEl);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    document.execCommand('copy');
+    sel.removeAllRanges();
+  }
+  var btn = document.getElementById('epa-grade-copy-btn');
+  if (btn) { btn.textContent = '已复制'; setTimeout(function(){ btn.textContent = '复制命令'; }, 2000); }
+}
+
+function gradeFill(q, qid, card, badge, correctEl) {
+  var nBlanks = fillBlankCount(q.question);
+  var blanks = fillBlankAnswers(q.answer, nBlanks);
+  var n = blanks.length;
+  var hit = 0;
+  var displays = [];
+
+  for (var b = 0; b < n; b++) {
+    var inp = document.getElementById('fill-' + qid + '-' + b);
+    var accepted = blanks[b] || [''];
+    var user = inp ? normText(inp.value) : '';
+    var ok = false;
+    for (var a = 0; a < accepted.length; a++) {
+      if (accepted[a] !== '' && normText(accepted[a]) === user && user !== '') { ok = true; break; }
+    }
+    if (inp) inp.classList.add(ok ? 'fill-ok' : 'fill-no');
+    if (ok) hit++;
+    displays.push((n > 1 ? (b + 1) + '. ' : '') + accepted.filter(function (x) { return x !== ''; }).join(' / '));
+  }
+
+  var earned = roundScore(q.points * hit / n);
+  correctEl.innerHTML = LABELS.answer_prefix + displays.join('   ');
+
+  if (hit === n) {
+    card.classList.add('correct');
+    badge.className = 'badge badge-ok';
+    badge.textContent = LABELS.correct_label;
+  } else if (hit > 0) {
+    card.classList.add('partial');
+    badge.className = 'badge badge-partial';
+    badge.textContent = LABELS.partial_label;
+  } else {
+    card.classList.add('wrong');
+    badge.className = 'badge badge-no';
+    badge.textContent = LABELS.wrong_label;
+  }
+  return earned;
+}
+
+</script>
+<script>
+function __epaSwitch(tab) {
+  document.querySelectorAll('#epa-tabs .tab-btn').forEach(function(b){
+    b.classList.toggle('active', b.getAttribute('data-tab') === tab); });
+  document.querySelectorAll('.tab-panel').forEach(function(p){
+    p.classList.toggle('active', p.id === 'panel-' + tab); });
+  // The test panel is display:none on load, so build()'s MathJax typeset ran
+  // on hidden content. Re-run build() the first time the panel is visible so
+  // it renders + typesets at the real size. Guarded so answers aren't wiped.
+  if(tab === 'test' && !window.__epaTestBuilt){
+    window.__epaTestBuilt = true;
+    if(typeof build === 'function'){ try { build(); } catch(err){} }
+  } else if(tab === 'test' && window.MathJax && MathJax.typesetPromise){
+    var panel = document.getElementById('panel-test');
+    if(panel) MathJax.typesetPromise([panel]).catch(function(){});
+  }
+  if(window.__epaFitFormulas) setTimeout(window.__epaFitFormulas, 50);
+  window.scrollTo(0, 0);
+}
+document.addEventListener('click', function(e){
+  var btn = e.target.closest('#epa-tabs .tab-btn'); if(!btn) return;
+  __epaSwitch(btn.getAttribute('data-tab'));
+});
+</script>
+</body>
+</html>
